@@ -1,6 +1,8 @@
 ---
 deployment:
   tasks:
-    - export DEPLOYPATH=$HOME/public_html/wp-content/themes/kartika
+    # TAHAP UJI: tema dipasang ke WordPress subdomain baru.smakartikajember.my.id
+    # (nanti diganti ke $HOME/public_html/wp-content/themes/kartika untuk situs utama)
+    - export DEPLOYPATH=/home/smakarti/baru.smakartikajember.my.id/wp-content/themes/kartika
     - /bin/mkdir -p $DEPLOYPATH
     - /bin/cp -Rf ./* $DEPLOYPATH/
