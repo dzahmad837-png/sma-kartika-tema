@@ -15,7 +15,7 @@ $jab = ['Guru', 'Tendik', 'Karyawan'];
   <div class="gtgrid" id="gtGrid">
     <?php foreach ($g['daftar'] as $i => $o) : ?>
       <article class="gt card rv" data-jab="<?php echo esc_attr($o['jab']); ?>" <?php if ($o['bio']) echo 'data-bio="' . esc_attr($o['bio']) . '" tabindex="0" role="button"'; ?> data-i="<?php echo (int)$i; ?>">
-        <div class="ph"><img src="<?php echo esc_url($o['foto']); ?>" alt="<?php echo esc_attr($o['nama']); ?>" loading="lazy"></div>
+        <div class="gtph"><img src="<?php echo esc_url($o['foto']); ?>" alt="<?php echo esc_attr($o['nama']); ?>" loading="lazy"></div>
         <h3><?php echo esc_html($o['nama']); ?></h3>
         <span class="role"><?php echo esc_html($o['peran']); ?></span>
         <?php if ($o['kutipan']) : ?><p>&ldquo;<?php echo esc_html($o['kutipan']); ?>&rdquo;</p><?php endif; ?>
