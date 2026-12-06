@@ -14,7 +14,7 @@ $ik = [
 <section class="page-hero"><div class="wrap"><h1 class="rv">Visi &amp; Misi</h1><p class="sub rv">Arah dan komitmen SMA Kartika IV-2 Jember dalam membentuk generasi yang berakhlak, cerdas, dan tangguh.</p></div></section>
 
 <section class="sec" style="padding-top:20px"><div class="wrap">
-  <div class="vm-title rv"><img src="<?php echo kartika_asset('png/logo.png'); ?>" alt="Logo SMA Kartika IV-2"><div><span class="role">Cita-cita kami</span><h2>Visi</h2></div></div>
+  <div class="vm-title rv"><div><span class="role">Cita-cita kami</span><h2>Visi</h2></div></div>
   <div class="vm-visi">
     <?php foreach ($vm['visi'] as $i => $t) : ?>
       <article class="card vm-v rv<?php echo $i === 0 ? ' vm-first' : ''; ?>" style="--d:<?php echo min($i, 6) * .06; ?>s">
@@ -36,7 +36,7 @@ $ik = [
 </div></section>
 
 <section class="sec" style="padding-top:10px"><div class="wrap">
-  <div class="pf-quote glass rv"><p style="font:400 clamp(1.6rem,4vw,2.6rem)/1.2 'Gloock',Georgia,serif;margin-bottom:10px">Semangat Untuk Bangkit</p><p style="font-size:1rem;color:var(--mut)">Visi dan misi ini kami wujudkan bersama setiap hari, bersama Tunas Kartika.</p>
+  <div class="pf-quote glass rv"><p style="font:400 clamp(1.6rem,4vw,2.6rem)/1.2 'Gloock',Georgia,serif;margin-bottom:10px">Semangat Untuk Bangkit</p><p style="font-size:1rem;color:var(--mut)">Kami terus belajar dan berusaha mewujudkan visi dan misi ini, selangkah demi selangkah.</p>
     <div class="pf-cta"><a class="btn" href="<?php echo esc_url(kartika_url('profil')); ?>">Profil Sekolah</a> <a class="btn ghost" href="<?php echo esc_url(home_url('/#spmb')); ?>">Daftar SPMB</a></div></div>
 </div></section>
 <?php get_footer();
