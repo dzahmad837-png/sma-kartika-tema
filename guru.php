@@ -7,7 +7,7 @@ $jab = ['Guru', 'Tendik', 'Karyawan'];
 <section class="page-hero"><div class="wrap"><h1 class="rv">Guru &amp; Staf</h1><p class="sub rv">Para pendidik dan tenaga kependidikan yang mendampingi Tunas Kartika setiap hari.</p></div></section>
 <section class="sec" style="padding-top:10px"><div class="wrap">
   <article class="kepsek glass rv">
-    <img src="<?php echo esc_url($k['foto']); ?>" alt="<?php echo esc_attr($k['nama']); ?>" loading="lazy">
+    <img src="<?php echo esc_url($k['foto'] ?: kartika_asset('png/logo.png')); ?>" alt="<?php echo esc_attr($k['nama']); ?>" loading="lazy">
     <div><span class="role"><?php echo esc_html($k['jab']); ?></span><h2><?php echo esc_html($k['nama']); ?></h2>
     <blockquote><?php echo esc_html($k['kutipan']); ?></blockquote></div>
   </article>
@@ -15,7 +15,7 @@ $jab = ['Guru', 'Tendik', 'Karyawan'];
   <div class="gtgrid" id="gtGrid">
     <?php foreach ($g['daftar'] as $i => $o) : ?>
       <article class="gt card rv" data-jab="<?php echo esc_attr($o['jab']); ?>" <?php if ($o['bio']) echo 'data-bio="' . esc_attr($o['bio']) . '" tabindex="0" role="button"'; ?> data-i="<?php echo (int)$i; ?>">
-        <div class="gtph"><img src="<?php echo esc_url($o['foto']); ?>" alt="<?php echo esc_attr($o['nama']); ?>" loading="lazy"></div>
+        <div class="gtph"><img src="<?php echo esc_url($o['foto'] ?: kartika_asset('png/logo.png')); ?>" alt="<?php echo esc_attr($o['nama']); ?>" loading="lazy"></div>
         <h3><?php echo esc_html($o['nama']); ?></h3>
         <span class="role"><?php echo esc_html($o['peran']); ?></span>
         <?php if ($o['kutipan']) : ?><p>&ldquo;<?php echo esc_html($o['kutipan']); ?>&rdquo;</p><?php endif; ?>

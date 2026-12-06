@@ -5,7 +5,7 @@ if (!defined('ABSPATH')) exit;
    'jab'  = kategori filter: Guru | Tendik | Karyawan
    'peran'= jabatan/mapel yang tampil di kartu
    'foto' = nama berkas di assets/foto/guru/ (tanpa .jpg) */
-function kartika_guru() {
+function kartika_guru_default() {
   $F = ''; // foto diambil dari Media (uploads/2026/10) bila ada, jika tidak dari assets/foto/guru
   return [
     'kepsek' => ['nama' => 'Iwan Abdillah', 'jab' => 'Kepala Sekolah', 'foto' => kartika_foto_guru('pak-iwaan.jpg'), 'kutipan' => 'Ketika masalah melilitmu, hadapi dengan tenang dan yakinlah pasti ada jalan untuk menyelesaikan. Jangan selalu berharap hidup tanpa masalah, tapi berdoalah agar engkau diberikan kekuatan untuk bisa menyelesaikan masalahmu.'],

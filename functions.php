@@ -5,6 +5,7 @@ define('KARTIKA_VER', '1.1.0');
 
 require __DIR__ . '/inc/helpers.php';
 require __DIR__ . '/inc/guru.php';
+require __DIR__ . '/inc/guru-admin.php';
 require __DIR__ . '/inc/menu.php';
 require __DIR__ . '/inc/routes.php';
 

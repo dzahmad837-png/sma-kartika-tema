@@ -48,7 +48,7 @@
     box.querySelector('h3').textContent = c.querySelector('h3').textContent;
     box.querySelector('.role').textContent = c.querySelector('.role').textContent;
     var t = box.querySelector('.txt'); t.innerHTML = '';
-    c.dataset.bio.split(/\n\s*\n/).forEach(function (s) { var p = document.createElement('p'); p.textContent = s; t.appendChild(p); });
+    c.dataset.bio.split(/\n\s*\n/).forEach(function (s) { if (!s.trim()) return; var p = document.createElement('p'); p.textContent = s; t.appendChild(p); });
     m.hidden = false; document.body.style.overflow = 'hidden';
   }
   function close() { m.hidden = true; document.body.style.overflow = ''; }
