@@ -18,7 +18,7 @@ $fas = [
 </div></section>
 
 <section class="stats"><div class="wrap grid4">
-  <div class="rv"><b data-n="<?php echo (int)$thn; ?>" data-s=" th">0</b><span>Mengabdi untuk Jember</span></div>
+  <div class="rv"><b data-n="<?php echo (int)$thn; ?>" data-s=" th">0</b><span>Mengabdi untuk Negeri</span></div>
   <div class="rv"><b data-n="5" data-s="">0</b><span>Nilai Kartika</span></div>
   <div class="rv"><b data-n="<?php echo (int)$v['tni']; ?>" data-s="">0</b><span>Siswa lolos TNI AD</span></div>
   <div class="rv"><b data-n="<?php echo (int)$v['juara']; ?>" data-s="&times;">0</b><span>Periode juara Marching Band</span></div>
