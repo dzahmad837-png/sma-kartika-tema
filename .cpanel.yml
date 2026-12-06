@@ -1,0 +1,6 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=$HOME/public_html/wp-content/themes/kartika
+    - /bin/mkdir -p $DEPLOYPATH
+    - /bin/cp -Rf ./* $DEPLOYPATH/

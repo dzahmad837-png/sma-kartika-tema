@@ -1,0 +1,25 @@
+/* Tambahan khusus WordPress */
+body.admin-bar .nav{top:32px}@media(max-width:782px){body.admin-bar .nav{top:46px}}
+.nav nav .has-dd{position:relative;display:flex;align-items:center}
+.nav nav .dd-t::after{content:"";display:inline-block;margin-left:7px;width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);opacity:.7}
+.nav nav .dd{position:absolute;top:100%;left:0;min-width:230px;padding:8px;border-radius:16px;background:rgba(7,20,51,.97);backdrop-filter:blur(16px);border:1px solid var(--line);box-shadow:0 24px 50px -18px #000;display:none;flex-direction:column;gap:2px}
+.nav nav .has-dd:hover .dd,.nav nav .has-dd:focus-within .dd{display:flex}
+.nav nav .dd a{border-radius:10px;padding:10px 14px;white-space:nowrap}
+@media(max-width:1260px){.nav nav .has-dd{display:block}.nav nav .dd{position:static;display:flex;background:none;border:0;box-shadow:none;padding:0 0 0 14px;min-width:0}.nav nav .dd-t::after{display:none}.nav nav .dd a{font-size:1rem}}
+.chips a{border:1px solid var(--line);background:var(--glass);color:var(--mut);padding:9px 18px;border-radius:99px;font:600 .9rem "Segoe UI",system-ui,sans-serif;cursor:pointer;text-decoration:none;transition:.25s}
+.chips a:hover{color:#fff}.chips a.on{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;border-color:transparent}
+.filters .srch{flex:1 1 220px;max-width:340px}.filters .srch input{width:100%;padding:12px 18px;border-radius:99px;border:1px solid var(--line);background:rgba(7,20,51,.8);color:#fff;font:inherit}
+.pager{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.pager a,.pager span{min-width:42px;height:42px;display:grid;place-items:center;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--glass);color:var(--mut);text-decoration:none;font-weight:700}
+.pager a:hover{color:#fff}.pager .current{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;border-color:transparent}
+.narrow-lg{max-width:960px}
+.paper{background:#fff;color:#1c2a4a;border-radius:24px;padding:clamp(22px,4vw,48px);box-shadow:0 30px 80px -30px rgba(12,84,240,.6);overflow-wrap:anywhere}
+.paper h1,.paper h2,.paper h3,.paper h4{color:#0b2a78;background:none;-webkit-text-fill-color:currentColor}
+.paper a{color:#0c54f0}.paper img{max-width:100%;height:auto;border-radius:12px}.paper table{max-width:100%;display:block;overflow-x:auto}.paper p{color:#33446b}
+.post .body{overflow-wrap:anywhere}.post .body a{color:var(--cyan)}.post .body h2,.post .body h3{font-family:"Gloock",Georgia,serif;font-weight:400;margin:1.6em 0 .6em;-webkit-text-fill-color:#fff;background:none}
+.post .body ul,.post .body ol{color:#d6e2ff;line-height:1.8;padding-left:1.3em}
+.post .body iframe,.post .body video{width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:16px}
+.post .body blockquote{margin:1.4em 0;padding:6px 20px;border-left:3px solid var(--gold);color:#cfe0ff}
+.nc-img img{object-fit:cover}.wp-caption{max-width:100%}
+.paper h1,.paper h2{font-size:clamp(1.4rem,3vw,1.9rem);line-height:1.25;margin:1.2em 0 .5em;white-space:normal}
+.paper h3,.paper h4{font-size:1.15rem;margin:1.1em 0 .4em}.paper>:first-child{margin-top:0}
