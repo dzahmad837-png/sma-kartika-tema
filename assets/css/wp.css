@@ -47,3 +47,28 @@ body.admin-bar .nav{top:32px}@media(max-width:782px){body.admin-bar .nav{top:46p
 .gtmodal .txt{margin-top:14px;color:var(--mut)}.gtmodal .txt p{margin:0 0 12px}
 .gtmodal .x{position:absolute;top:10px;right:14px;background:none;border:0;color:#fff;font-size:2rem;cursor:pointer;line-height:1}
 @media(max-width:640px){.kepsek{grid-template-columns:1fr}.kepsek img{max-width:240px}.gtgrid{grid-template-columns:repeat(2,1fr);gap:12px}.gt{padding:12px}}
+
+/* ===== Profil Sekolah ===== */
+.pf-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,60px);align-items:center}
+.pf-photo{position:relative;border-radius:28px;overflow:visible}
+.pf-photo>img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:28px;border:1px solid var(--line);box-shadow:0 30px 70px -30px rgba(12,84,240,.8)}
+.pf-badge{position:absolute;right:-12px;bottom:-18px;width:112px;height:112px;border-radius:50%;display:grid;place-content:center;text-align:center;background:linear-gradient(135deg,var(--blue),var(--cyan));box-shadow:0 18px 40px -10px rgba(52,132,246,.9);border:3px solid var(--navy)}
+.pf-badge b{font-size:1.5rem;line-height:1;color:#fff}.pf-badge span{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:#dff0ff}
+.pf-intro h2{margin:6px 0 14px}
+.pf-lead{font-size:1.12rem;line-height:1.75;color:var(--ink);margin:0}
+.pf-head{max-width:760px;margin:0 auto 34px;text-align:center}.pf-head .sub{margin:0 auto}
+.pf-head h2{margin:6px 0 14px}
+.pf-nilai{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.pf-nilai .card{text-align:center;padding:20px 12px}
+.pf-nilai img{width:100%;max-width:130px;aspect-ratio:1;object-fit:contain;margin:0 auto 10px;display:block;filter:drop-shadow(0 8px 20px rgba(52,132,246,.45))}
+.pf-nilai b{display:block;font-size:.8rem;letter-spacing:.2em;color:var(--gold)}.pf-nilai h3{margin:4px 0 0;font-size:1.02rem;color:#fff}
+.pf-ach{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.pf-big{position:relative;padding:34px 30px;border-radius:26px;overflow:hidden}
+.pf-big::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(52,132,246,.35),transparent 70%)}
+.pf-num{font:400 clamp(3.4rem,8vw,5.4rem)/1 "Gloock",Georgia,serif;background:linear-gradient(180deg,#fff,var(--gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
+.pf-big h3{margin:6px 0 12px;font-size:1.25rem;color:#fff;position:relative}.pf-big p{margin:0;color:var(--mut);position:relative}
+.pf-quote{position:relative;margin:0;padding:clamp(30px,6vw,64px);border-radius:30px;text-align:center;background:linear-gradient(135deg,rgba(12,84,240,.28),rgba(7,20,51,.85));overflow:hidden}
+.pf-quote .q{position:absolute;left:24px;top:-30px;font:400 11rem/1 "Gloock",Georgia,serif;color:rgba(159,196,255,.15)}
+.pf-quote p{position:relative;font-size:clamp(1.05rem,2.3vw,1.4rem);line-height:1.75;color:#fff;max-width:820px;margin:0 auto 26px}
+.pf-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+@media(max-width:900px){.pf-intro{grid-template-columns:1fr}.pf-nilai{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.pf-ach{grid-template-columns:1fr}.pf-badge{right:8px;bottom:-22px}}

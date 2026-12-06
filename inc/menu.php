@@ -9,7 +9,8 @@ function kartika_default_menu(): array {
         foreach ($defs as [$label, $keys]) { $u = kartika_page_url($keys); if ($u) $o[] = ['t' => $label, 'u' => $u, 'k' => []]; }
         return $o;
     };
-    $profil = $kids([['Profil Sekolah', ['profile', 'profil']], ['Sambutan Kepala Sekolah', ['sambutan-kepala-sekolah']], ['Visi dan Misi', ['visi-dan-misi']]]);
+    $profil = $kids([['Sambutan Kepala Sekolah', ['sambutan-kepala-sekolah']], ['Visi dan Misi', ['visi-dan-misi']]]);
+    array_unshift($profil, ['t' => 'Profil Sekolah', 'u' => kartika_url('profil'), 'k' => [], 'on' => 'profil']);
     $profil[] = ['t' => 'Guru & Staf', 'u' => kartika_url('guru'), 'k' => [], 'on' => 'guru'];
     $info = $kids([['Pengumuman', ['pengumuman']], ['Prestasi', ['prestasi']], ['Agenda', ['Agenda']], ['Informasi', ['informasi']]]);
     return [
@@ -39,7 +40,7 @@ function kartika_wp_menu(): ?array {
 function kartika_menu_aktif(array $it): bool {
     $on = $it['on'] ?? '';
     if ($on === 'berita') return is_home() || is_category() || is_singular('post') || get_query_var('kartika') === 'berita';
-    if ($on === 'galeri') return get_query_var('kartika') === 'galeri';
+    if (in_array($on, ['galeri', 'profil', 'guru'], true)) return get_query_var('kartika') === $on;
     $cur = untrailingslashit(strtok((is_ssl() ? 'https://' : 'http://') . ($_SERVER['HTTP_HOST'] ?? '') . ($_SERVER['REQUEST_URI'] ?? ''), '?'));
     return strpos($it['u'], '#') === false && untrailingslashit($it['u']) === $cur;
 }
