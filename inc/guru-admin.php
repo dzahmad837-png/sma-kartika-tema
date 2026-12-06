@@ -2,7 +2,7 @@
 if (!defined('ABSPATH')) exit;
 
 /* ===== Guru & Staf: dikelola dari wp-admin (menu "Guru & Staf") ===== */
-const KARTIKA_JAB = ['Kepala Sekolah' => 'Kepala Sekolah', 'Guru' => 'Guru', 'Tendik' => 'Tenaga Kependidikan', 'Karyawan' => 'Karyawan'];
+const KARTIKA_JAB = ['Kepala Sekolah' => 'Kepala Sekolah', 'Guru' => 'Guru', 'Tendik' => 'Tenaga Kependidikan'];
 
 add_action('init', function () {
     register_post_type('kartika_guru', [
@@ -17,7 +17,7 @@ add_filter('enter_title_here', fn($t, $p) => $p->post_type === 'kartika_guru' ? 
 add_action('add_meta_boxes', function () {
     add_meta_box('kartika_guru_m', 'Jabatan', function ($p) {
         wp_nonce_field('kartika_guru', 'kartika_guru_n');
-        $j = get_post_meta($p->ID, 'kartika_jab', true) ?: 'Guru';
+        $j = get_post_meta($p->ID, 'kartika_jab', true) ?: 'Guru'; if ($j === 'Karyawan') $j = 'Tendik';
         echo '<p><label><strong>Kelompok</strong> (untuk tombol filter)</label><br><select name="kartika_jab" style="width:100%">';
         foreach (KARTIKA_JAB as $k => $l) echo '<option value="' . esc_attr($k) . '"' . selected($j, $k, false) . '>' . esc_html($l) . '</option>';
         echo '</select></p><p><label><strong>Jabatan / mata pelajaran</strong></label><br><input type="text" name="kartika_peran" style="width:100%" value="' . esc_attr(get_post_meta($p->ID, 'kartika_peran', true)) . '" placeholder="Contoh: Guru Matematika"></p>';
@@ -43,7 +43,7 @@ function kartika_guru() {
     foreach ($ps as $p) {
         $foto = get_the_post_thumbnail_url($p->ID, 'large') ?: '';
         $bio = trim(preg_replace('/\n\s*\n+/', "\n\n", wp_strip_all_tags(strip_shortcodes($p->post_content))));
-        $o = ['nama' => get_the_title($p), 'jab' => get_post_meta($p->ID, 'kartika_jab', true) ?: 'Guru', 'peran' => get_post_meta($p->ID, 'kartika_peran', true), 'foto' => $foto, 'kutipan' => get_post_meta($p->ID, 'kartika_kutipan', true), 'bio' => $bio];
+        $o = ['nama' => get_the_title($p), 'jab' => str_replace('Karyawan', 'Tendik', get_post_meta($p->ID, 'kartika_jab', true) ?: 'Guru'), 'peran' => get_post_meta($p->ID, 'kartika_peran', true), 'foto' => $foto, 'kutipan' => get_post_meta($p->ID, 'kartika_kutipan', true), 'bio' => $bio];
         if ($o['jab'] === 'Kepala Sekolah' && !$out['kepsek']) { $o['jab'] = 'Kepala Sekolah'; $out['kepsek'] = $o; }
         else $out['daftar'][] = $o;
     }
@@ -78,4 +78,28 @@ add_action('admin_notices', function () {
     if (!$s || $s->post_type !== 'kartika_guru' || $s->base !== 'edit') return;
     if (get_posts(['post_type' => 'kartika_guru', 'numberposts' => 1, 'post_status' => 'any'])) return;
     echo '<div class="notice notice-info"><p><strong>Belum ada data.</strong> Halaman /guru/ sementara memakai data bawaan tema. Klik tombol di bawah untuk memindahkannya ke sini agar bisa Anda ubah sendiri (foto otomatis diambil dari Media).</p><p><a class="button button-primary" href="' . esc_url(wp_nonce_url(admin_url('admin-post.php?action=kartika_guru_impor'), 'kartika_guru_impor')) . '">Impor data awal</a></p></div>';
+});
+
+/* teks judul & keterangan halaman /guru/ : menu Guru & Staf > Teks halaman */
+function kartika_guru_teks(): array {
+    return [
+        'judul' => get_option('kartika_guru_judul', 'Guru & Staf'),
+        'sub'   => get_option('kartika_guru_sub', 'Para pendidik dan Tenaga Kependidikan'),
+    ];
+}
+add_action('admin_menu', function () {
+    add_submenu_page('edit.php?post_type=kartika_guru', 'Teks halaman Guru & Staf', 'Teks halaman', 'edit_pages', 'kartika_guru_teks', function () {
+        if (isset($_POST['kartika_gt_n']) && wp_verify_nonce($_POST['kartika_gt_n'], 'kartika_gt')) {
+            update_option('kartika_guru_judul', sanitize_text_field(wp_unslash($_POST['judul'] ?? '')));
+            update_option('kartika_guru_sub', sanitize_textarea_field(wp_unslash($_POST['sub'] ?? '')));
+            echo '<div class="notice notice-success is-dismissible"><p>Tersimpan.</p></div>';
+        }
+        $t = kartika_guru_teks();
+        echo '<div class="wrap"><h1>Teks halaman Guru &amp; Staf</h1><form method="post">';
+        wp_nonce_field('kartika_gt', 'kartika_gt_n');
+        echo '<table class="form-table"><tr><th><label for="judul">Judul halaman</label></th><td><input id="judul" name="judul" class="large-text" value="' . esc_attr($t['judul']) . '"></td></tr>';
+        echo '<tr><th><label for="sub">Keterangan di bawah judul</label></th><td><textarea id="sub" name="sub" rows="3" class="large-text">' . esc_textarea($t['sub']) . '</textarea></td></tr></table>';
+        submit_button('Simpan');
+        echo '</form></div>';
+    });
 });

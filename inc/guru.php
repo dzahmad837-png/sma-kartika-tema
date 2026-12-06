@@ -2,7 +2,7 @@
 if (!defined('ABSPATH')) exit;
 
 /* Data guru & tenaga kependidikan. Untuk menambah/mengubah, edit daftar di bawah ini.
-   'jab'  = kategori filter: Guru | Tendik | Karyawan
+   'jab'  = kategori filter: Guru | Tendik (Tenaga Kependidikan)
    'peran'= jabatan/mapel yang tampil di kartu
    'foto' = nama berkas di assets/foto/guru/ (tanpa .jpg) */
 function kartika_guru_default() {
@@ -29,7 +29,7 @@ Bagi beliau, mengajar Seni Budaya adalah cara melestarikan kesenian dan kebudaya
       ['nama' => 'Wahyu Miftahul', 'jab' => 'Guru', 'peran' => 'Guru PJOK', 'foto' => kartika_foto_guru('wahyuu-miftahul.jpg'), 'kutipan' => '', 'bio' => ''],
       ['nama' => 'Yasin', 'jab' => 'Tendik', 'peran' => 'Tata Usaha (TU)', 'foto' => kartika_foto_guru('pak-yasin.png'), 'kutipan' => '', 'bio' => ''],
       ['nama' => 'Ahmad Jihad Dzulfikar, S.Kom.', 'jab' => 'Tendik', 'peran' => 'Operator Sekolah', 'foto' => kartika_foto_guru('JIHADa-KW.jpg'), 'kutipan' => 'Bijaksana merupakan sikap yang sangat ideal untuk diimplementasikan di seluruh aspek kehidupan', 'bio' => ''],
-      ['nama' => 'Moch. Romiyono', 'jab' => 'Karyawan', 'peran' => 'Karyawan', 'foto' => kartika_foto_guru('romiyonoa.png'), 'kutipan' => 'Ingatlah, hanya dengan mengingat Allah hati menjadi tenteram', 'bio' => ''],
+      ['nama' => 'Moch. Romiyono', 'jab' => 'Tendik', 'peran' => 'Karyawan', 'foto' => kartika_foto_guru('romiyonoa.png'), 'kutipan' => 'Ingatlah, hanya dengan mengingat Allah hati menjadi tenteram', 'bio' => ''],
     ],
   ];
 }

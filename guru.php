@@ -2,9 +2,10 @@
 get_header();
 $g = kartika_guru();
 $k = $g['kepsek'];
-$jab = ['Guru', 'Tendik', 'Karyawan'];
+$jab = ['Guru', 'Tendik'];
+$tx = kartika_guru_teks();
 ?>
-<section class="page-hero"><div class="wrap"><h1 class="rv">Guru &amp; Staf</h1><p class="sub rv">Para pendidik dan tenaga kependidikan yang mendampingi Tunas Kartika setiap hari.</p></div></section>
+<section class="page-hero"><div class="wrap"><h1 class="rv"><?php echo esc_html($tx['judul']); ?></h1><p class="sub rv"><?php echo esc_html($tx['sub']); ?></p></div></section>
 <section class="sec" style="padding-top:10px"><div class="wrap">
   <article class="kepsek glass rv">
     <img src="<?php echo esc_url($k['foto'] ?: kartika_asset('png/logo.png')); ?>" alt="<?php echo esc_attr($k['nama']); ?>" loading="lazy">
