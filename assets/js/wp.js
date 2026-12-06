@@ -32,3 +32,31 @@
   $('#galMore').onclick = function () { st.n += 24; draw(); };
   draw();
 })();
+
+/* halaman Guru & Staf: filter + profil lengkap */
+(function () {
+  var grid = document.getElementById('gtGrid'); if (!grid) return;
+  var cards = [].slice.call(grid.querySelectorAll('.gt'));
+  document.getElementById('gtChips').onclick = function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    [].forEach.call(this.querySelectorAll('button'), function (x) { x.classList.toggle('on', x === b); });
+    cards.forEach(function (c) { c.style.display = !b.dataset.c || c.dataset.jab === b.dataset.c ? '' : 'none'; });
+  };
+  var m = document.getElementById('gtModal'), box = m.querySelector('.box');
+  function open(c) {
+    box.querySelector('img').src = c.querySelector('img').src;
+    box.querySelector('h3').textContent = c.querySelector('h3').textContent;
+    box.querySelector('.role').textContent = c.querySelector('.role').textContent;
+    var t = box.querySelector('.txt'); t.innerHTML = '';
+    c.dataset.bio.split(/\n\s*\n/).forEach(function (s) { var p = document.createElement('p'); p.textContent = s; t.appendChild(p); });
+    m.hidden = false; document.body.style.overflow = 'hidden';
+  }
+  function close() { m.hidden = true; document.body.style.overflow = ''; }
+  cards.forEach(function (c) {
+    if (!c.dataset.bio) return;
+    c.onclick = function () { open(c); };
+    c.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(c); } };
+  });
+  m.onclick = function (e) { if (e.target === m || e.target.className === 'x') close(); };
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();

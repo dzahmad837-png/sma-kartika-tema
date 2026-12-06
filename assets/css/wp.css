@@ -23,3 +23,27 @@ body.admin-bar .nav{top:32px}@media(max-width:782px){body.admin-bar .nav{top:46p
 .nc-img img{object-fit:cover}.wp-caption{max-width:100%}
 .paper h1,.paper h2{font-size:clamp(1.4rem,3vw,1.9rem);line-height:1.25;margin:1.2em 0 .5em;white-space:normal}
 .paper h3,.paper h4{font-size:1.15rem;margin:1.1em 0 .4em}.paper>:first-child{margin-top:0}
+
+/* ===== Guru & Staf ===== */
+.kepsek{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:30px;align-items:center;padding:26px;margin:0 0 34px;border-radius:24px}
+.kepsek img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;border:1px solid var(--line)}
+.kepsek h2{margin:6px 0 12px}
+.kepsek blockquote{margin:0;padding-left:16px;border-left:3px solid var(--gold);color:var(--ice);font-style:italic}
+.role{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.gtgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px;margin-top:8px}
+.gt{text-align:center;padding:18px}
+.gt .ph{aspect-ratio:1/1;border-radius:16px;overflow:hidden;margin-bottom:14px;border:1px solid var(--line);background:rgba(255,255,255,.05)}
+.gt .ph img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .5s}
+.gt:hover .ph img{transform:scale(1.06)}
+.gt h3{font-size:1.02rem;margin:0 0 4px;color:#fff}
+.gt p{font-size:.9rem;margin-top:10px!important}
+.gt[data-bio]{cursor:pointer}
+.more-bio{display:block;margin-top:10px;font-size:.85rem;color:var(--cyan);font-style:normal;font-weight:700}
+.gtmodal{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px;background:rgba(3,10,31,.82);backdrop-filter:blur(8px)}
+.gtmodal[hidden]{display:none}
+.gtmodal .box{position:relative;max-width:640px;max-height:88vh;overflow:auto;padding:28px;border-radius:24px;background:rgba(7,20,51,.96)}
+.gtmodal .box>img{width:120px;height:120px;border-radius:50%;object-fit:cover;object-position:center top;border:2px solid var(--blue2);display:block;margin-bottom:12px}
+.gtmodal h3{margin:0 0 4px;color:#fff}
+.gtmodal .txt{margin-top:14px;color:var(--mut)}.gtmodal .txt p{margin:0 0 12px}
+.gtmodal .x{position:absolute;top:10px;right:14px;background:none;border:0;color:#fff;font-size:2rem;cursor:pointer;line-height:1}
+@media(max-width:640px){.kepsek{grid-template-columns:1fr}.kepsek img{max-width:240px}.gtgrid{grid-template-columns:repeat(2,1fr);gap:12px}.gt{padding:12px}}

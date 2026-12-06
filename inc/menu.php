@@ -9,7 +9,8 @@ function kartika_default_menu(): array {
         foreach ($defs as [$label, $keys]) { $u = kartika_page_url($keys); if ($u) $o[] = ['t' => $label, 'u' => $u, 'k' => []]; }
         return $o;
     };
-    $profil = $kids([['Profil Sekolah', ['profile', 'profil']], ['Sambutan Kepala Sekolah', ['sambutan-kepala-sekolah']], ['Visi dan Misi', ['visi-dan-misi']], ['Guru & Staf', ['Guru', 'guru']]]);
+    $profil = $kids([['Profil Sekolah', ['profile', 'profil']], ['Sambutan Kepala Sekolah', ['sambutan-kepala-sekolah']], ['Visi dan Misi', ['visi-dan-misi']]]);
+    $profil[] = ['t' => 'Guru & Staf', 'u' => kartika_url('guru'), 'k' => [], 'on' => 'guru'];
     $info = $kids([['Pengumuman', ['pengumuman']], ['Prestasi', ['prestasi']], ['Agenda', ['Agenda']], ['Informasi', ['informasi']]]);
     return [
         ['t' => 'Profil', 'u' => $profil ? $profil[0]['u'] : $home . '#tentang', 'k' => $profil],
