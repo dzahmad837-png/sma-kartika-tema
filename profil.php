@@ -34,11 +34,13 @@ $fas = [
 </div></section>
 
 <section class="sec"><div class="wrap">
-  <div class="pf-head rv"><span class="role">Pencapaian</span><h2>Potensi yang tumbuh menjadi prestasi</h2></div>
+  <div class="pf-head rv"><span class="role">Ekstrakurikuler &amp; Prestasi</span><h2>Potensi yang tumbuh menjadi prestasi</h2><p class="sub"><?php echo esc_html($v['pe']); ?></p></div>
   <div class="pf-ach">
-    <article class="glass pf-big rv"><div class="pf-num"><?php echo (int)$v['tni']; ?></div><span class="role">Tunas Kartika</span><h3>Siswa lolos menjadi anggota TNI Angkatan Darat</h3><p><?php echo esc_html($v['p3']); ?></p></article>
-    <article class="glass pf-big rv" style="--d:.12s"><div class="pf-num"><?php echo (int)$v['juara']; ?>&times;</div><span class="role">Ekstrakurikuler</span><h3>Juara Festival Marching Band, Senior Divisi</h3><p><?php echo esc_html($v['p4']); ?></p></article>
+    <article class="glass pf-big rv"><div class="pf-num"><?php echo (int)$v['tni']; ?></div><span class="role">Ekstrakurikuler</span><h3>Tunas Kartika</h3><span class="pf-chip">Siswa lolos TNI Angkatan Darat</span><p><?php echo esc_html($v['p3']); ?></p></article>
+    <article class="glass pf-big rv" style="--d:.1s"><div class="pf-num"><?php echo (int)$v['juara']; ?>&times;</div><span class="role">Ekstrakurikuler</span><h3>Marching Band</h3><span class="pf-chip">Juara Festival, Senior Divisi</span><p><?php echo esc_html($v['p4']); ?></p></article>
+    <article class="glass pf-big rv" style="--d:.2s"><div class="pf-num pf-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="14" height="14" rx="2.5"/><path d="M16.5 10.5l5-3v9l-5-3z"/></svg></div><span class="role">Ekstrakurikuler</span><h3>Jurnalistik</h3><span class="pf-chip">Prestasi kompetisi video</span><p><?php echo esc_html($v['p4b']); ?></p></article>
   </div>
+  <p class="pf-note rv"><?php echo esc_html($v['pj']); ?></p>
 </div></section>
 
 <section class="sec"><div class="wrap">
