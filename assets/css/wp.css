@@ -32,10 +32,10 @@ body.admin-bar .nav{top:32px}@media(max-width:782px){body.admin-bar .nav{top:46p
 .role{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
 .gtgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px;margin-top:8px}
 .gt{text-align:center;padding:18px}
-.gt .ph{aspect-ratio:1/1;border-radius:16px;overflow:hidden;margin-bottom:14px;border:1px solid var(--line);background:rgba(255,255,255,.05)}
+.gt .ph{aspect-ratio:4/5;border-radius:16px;overflow:hidden;margin-bottom:14px;border:1px solid var(--line);background:rgba(255,255,255,.05)}
 .gt .ph img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .5s}
 .gt:hover .ph img{transform:scale(1.06)}
-.gt h3{font-size:1.02rem;margin:0 0 4px;color:#fff}
+.gt h3{font-size:1.02rem;margin:0 0 4px;color:#fff}.gt .role{font-size:.74rem;line-height:1.4}
 .gt p{font-size:.9rem;margin-top:10px!important}
 .gt[data-bio]{cursor:pointer}
 .more-bio{display:block;margin-top:10px;font-size:.85rem;color:var(--cyan);font-style:normal;font-weight:700}
