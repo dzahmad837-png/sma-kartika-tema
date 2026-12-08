@@ -184,6 +184,10 @@
   }, { passive: true });
   $('#burger').onclick = function () { var o = $('#menu').classList.toggle('open'); this.setAttribute('aria-expanded', o); };
   $$('#menu a').forEach(function (a) { a.onclick = function () { $('#menu').classList.remove('open'); }; });
+  /* menu HP: ketuk di luar panel atau tekan Esc untuk menutup */
+  var tutupMenu = function () { $('#menu').classList.remove('open'); $('#burger').setAttribute('aria-expanded', 'false'); };
+  document.addEventListener('click', function (e) { if ($('#menu').classList.contains('open') && !e.target.closest('#menu') && !e.target.closest('#burger')) tutupMenu(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') tutupMenu(); });
 
   if (reduce) return;
   /* ---------- masuk ke halaman sekolah ---------- */

@@ -9,7 +9,10 @@ main,.foot{position:relative;z-index:1}
 .wrap{max-width:1160px;margin:0 auto;padding:0 22px}
 /* nav */
 .nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:12px clamp(16px,4vw,48px);transition:.35s}
-.nav.solid{background:rgba(3,10,31,.72);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding-top:8px;padding-bottom:8px}
+/* latar kaca dipasang di ::before, BUKAN di .nav: backdrop-filter pada induk membuat menu HP (position:fixed) terjepit setinggi header */
+.nav::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(3,10,31,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line);opacity:0;transition:opacity .35s;pointer-events:none}
+.nav.solid::before{opacity:1}
+.nav.solid{padding-top:8px;padding-bottom:8px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:.02em}
 .brand img{width:40px;height:40px;object-fit:contain;filter:drop-shadow(0 0 10px rgba(52,132,246,.7))}
 .nav nav{display:flex;align-items:center;gap:6px}
