@@ -31,8 +31,13 @@
   <div class="why-grid" id="keunggulan"></div>
 </div></section>
 <section class="sec tunas" id="unggulan"><div class="wrap">
-  <h2 class="rv" id="unggulanJudul"></h2>
-  <p class="sub rv" id="unggulanTeks"></p>
+  <div class="pu-head rv" id="unggulanHead">
+    <span class="pu-orn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></span>
+    <i class="pu-sp s1" aria-hidden="true"></i><i class="pu-sp s2" aria-hidden="true"></i><i class="pu-sp s3" aria-hidden="true"></i>
+    <h2 class="pu-title" id="unggulanJudul"></h2>
+    <span class="pu-line" aria-hidden="true"><i></i></span>
+    <p class="sub" id="unggulanTeks"></p>
+  </div>
   <div class="split2">
   <div class="rv">
     <h3 class="big" id="tunasJudul"></h3>

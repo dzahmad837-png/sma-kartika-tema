@@ -60,7 +60,7 @@
     return '<a class="card why-card big rv' + (isNk ? ' wide' : '') + '" href="' + esc(k.link || '#spmb') + '" style="--d:' + i * .1 + 's"><span class="no">0' + (i + 1) + '</span><div class="ic">' + svg(k.ikon in IC ? k.ikon : 'star') + '</div><h3>' + esc(k.judul) + '</h3><p>' + esc(k.teks) + '</p>' + nk + '<span class="go">' + esc(k.label || 'Selengkapnya') + ' <i>\u2192</i></span></a>';
   }).join('');
   var U = K.unggulan || { judul: 'Program Unggulan', teks: '' };
-  $('#unggulanJudul').textContent = U.judul; $('#unggulanTeks').textContent = U.teks;
+  var uj = $('#unggulanJudul'); uj.setAttribute('aria-label', U.judul); uj.innerHTML = String(U.judul).split(' ').map(function (w, i) { return '<span class="pw" aria-hidden="true" style="--i:' + i + '">' + esc(w) + '</span> '; }).join(''); $('#unggulanTeks').textContent = U.teks;
   var N = K.nilai || { teks: '', item: [] };
   $('#nilaiTeks').textContent = N.teks; $('#nilaiTeks').hidden = !N.teks;
   $('#nilaiGrid').innerHTML = N.item.map(function (n, i) {
