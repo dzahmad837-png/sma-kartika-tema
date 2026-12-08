@@ -189,13 +189,27 @@
   document.addEventListener('click', function (e) { if ($('#menu').classList.contains('open') && !e.target.closest('#menu') && !e.target.closest('#burger')) tutupMenu(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') tutupMenu(); });
 
+  /* layar sentuh besar (IFP/PID): ketukan pertama pada menu berisi submenu membuka submenu, ketukan kedua baru pindah halaman */
+  var sentuh = false, koarse = matchMedia('(hover: none), (pointer: coarse)');
+  document.addEventListener('pointerdown', function (e) { sentuh = e.pointerType === 'touch' || e.pointerType === 'pen'; }, { passive: true, capture: true });
+  var tutupDd = function () { $$('.has-dd.buka').forEach(function (x) { x.classList.remove('buka'); }); };
+  $$('.has-dd > a').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (innerWidth <= 1260 || !(sentuh || koarse.matches)) return;      // di HP menu sudah berupa daftar terbuka; mouse memakai hover
+      var dd = a.parentNode; if (dd.classList.contains('buka')) return;   // ketukan kedua: ikuti tautan
+      e.preventDefault(); tutupDd(); dd.classList.add('buka');
+    });
+  });
+  document.addEventListener('click', function (e) { if (!e.target.closest('.has-dd')) tutupDd(); });
+
   if (reduce) return;
   /* ---------- masuk ke halaman sekolah ---------- */
   var isHome = !!document.getElementById('beranda');
-  var hb = $('#heroBg'), hero = $('#beranda'), hc = $('#heroCopy'), mx = 0, my = 0, tx = 0, ty = 0;
+  var hb = $('#heroBg'), hero = $('#beranda'), hc = $('#heroCopy'), mx = 0, my = 0, tx = 0, ty = 0, hh = 1;
+  var ukurHero = function () { hh = hero.offsetHeight || 1; }; ukurHero(); addEventListener('resize', ukurHero); addEventListener('load', ukurHero);   // tinggi hero disimpan, tidak dibaca tiap frame
   addEventListener('pointermove', function (e) { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
   if (isHome) (function dolly() {
-    var h = hero.offsetHeight || 1, p = Math.min(Math.max(scrollY / h, 0), 1);
+    var h = hh, p = Math.min(Math.max(scrollY / h, 0), 1);
     tx += (mx - tx) * .06; ty += (my - ty) * .06;
     if (p < 1) {
       hb.style.transform = 'translate3d(' + (-tx * 28).toFixed(1) + 'px,' + (-ty * 18 - p * 50).toFixed(1) + 'px,0) scale(' + (1.08 + p * .55).toFixed(3) + ')';
@@ -220,11 +234,19 @@
   });
 
   /* ---------- partikel ---------- */
-  var cv = $('#fx'), cx = cv.getContext('2d'), W, H, pts = [], mouse = { x: -999, y: -999 };
-  function size() { W = cv.width = innerWidth; H = cv.height = innerHeight; var n = Math.min(70, Math.floor(W * H / 22000)); pts = []; for (var i = 0; i < n; i++) pts.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35 }); }
+  var cv = $('#fx'), cx = cv.getContext('2d'), W, H, pts = [], mouse = { x: -999, y: -999 }, sk = 1;
+  function size() { sk = Math.min(1, 1280 / innerWidth); W = cv.width = Math.round(innerWidth * sk); H = cv.height = Math.round(innerHeight * sk); var n = Math.min(70, Math.floor(W * H / 22000)); pts = []; for (var i = 0; i < n; i++) pts.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35 }); }
   size(); addEventListener('resize', size);
-  addEventListener('pointermove', function (e) { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+  addEventListener('pointermove', function (e) { mouse.x = e.clientX * sk; mouse.y = e.clientY * sk; }, { passive: true });
+  /* uji kelancaran: bila < ~22 fps pada 2,5 detik pertama, nyalakan mode ringan (tanpa kanvas & efek kaca) dan ingat pilihannya */
+  var probe = !document.documentElement.classList.contains('lite'), fr = 0, t0f = 0, lite = !probe;
+  function ringan(on) { lite = on; document.documentElement.classList.toggle('lite', on); try { sessionStorage.setItem('kartika_lite', on ? '1' : '0'); } catch (x) {} }   // otomatis: hanya untuk sesi ini; permanen hanya lewat ?lite=1
   (function tick() {
+    if (probe) {
+      if (document.hidden || document.readyState !== 'complete') { fr = 0; t0f = 0; }   // tab di latar belakang / halaman masih memuat tidak dihitung
+      else { fr++; var tn = performance.now(); if (!t0f) t0f = tn; if (tn - t0f > 2500) { probe = false; if (fr / ((tn - t0f) / 1000) < 22) ringan(true); } }
+    }
+    if (lite) { cv.style.display = 'none'; return; }
     cx.clearRect(0, 0, W, H);
     for (var i = 0; i < pts.length; i++) {
       var p = pts[i]; p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1;

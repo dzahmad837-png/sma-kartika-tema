@@ -1,7 +1,7 @@
 <?php
 /* Tema SMA Kartika IV-2 Jember */
 if (!defined('ABSPATH')) exit;
-define('KARTIKA_VER', '1.9.0');
+define('KARTIKA_VER', '1.9.1');
 
 require __DIR__ . '/inc/helpers.php';
 require __DIR__ . '/inc/guru.php';
@@ -48,7 +48,7 @@ add_filter('body_class', function ($c) {
 add_action('wp_head', function () {
     if (!has_site_icon()) echo '<link rel="icon" href="' . esc_url(get_template_directory_uri() . '/assets/png/logo.png') . '">' . "\n";
     echo '<meta name="theme-color" content="#030a1f">' . "\n";
-    echo '<script>try{var _p=localStorage.getItem("kartika_anim"),_o=matchMedia("(prefers-reduced-motion: reduce)").matches;if(_p==="off"||(_p!=="on"&&_o))document.documentElement.classList.add("rm")}catch(e){}</script>' . "\n";
+    echo '<script>try{var _p=localStorage.getItem("kartika_anim"),_o=matchMedia("(prefers-reduced-motion: reduce)").matches;if(_p==="off"||(_p!=="on"&&_o))document.documentElement.classList.add("rm");var _q=/[?&]lite=([01])/.exec(location.search);if(_q){localStorage.setItem("kartika_lite",_q[1]);sessionStorage.setItem("kartika_lite",_q[1])}if(localStorage.getItem("kartika_lite")==="1"||sessionStorage.getItem("kartika_lite")==="1")document.documentElement.classList.add("lite")}catch(e){}</script>' . "\n";
 }, 1);
 
 /* hapus cache galeri saat ada tulisan diubah */
