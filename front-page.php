@@ -78,7 +78,7 @@
 </div></section>
 <section class="sec spmb" id="spmb"><div class="wrap">
   <h2 class="rv">SPMB <span id="spmbTahun"></span></h2>
-  <p class="sub rv">Daftar sekarang, panitia kami siap membantu setiap langkahnya.</p>
+  <p class="sub rv"><?php echo esc_html(kartika_sp()['sub']); ?></p>
   <ol class="steps" id="alur"></ol>
   <div class="split2 top">
     <form class="glass form rv" id="spmbForm" novalidate>
