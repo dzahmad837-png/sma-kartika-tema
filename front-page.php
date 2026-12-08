@@ -43,6 +43,16 @@
   <div class="tunas-art rv" id="tunasArt"><div class="frame tilt"><img src="<?php echo kartika_asset('png/logo.png'); ?>" alt="" class="wm"></div></div>
   </div>
 </div></section>
+<?php $ag = kartika_ag(); ?>
+<section class="sec" id="data"><div class="wrap">
+  <h2 class="rv"><?php echo esc_html($ag['judul']); ?></h2>
+  <p class="sub rv"><?php echo esc_html($ag['sub']); ?></p>
+  <div class="charts">
+    <div class="glass chart rv" id="cSiswa"></div>
+    <div class="glass chart rv" id="cEkskul"></div>
+    <div class="glass chart wide rv" id="cPrestasi"></div>
+  </div>
+</div></section>
 <section class="sec" id="berita"><div class="wrap">
   <div class="sec-head rv"><div><h2>Berita Terbaru</h2><p class="sub">Kabar dan kegiatan terbaru dari SMA KARTIKA IV-2 JEMBER.</p></div><a class="btn ghost" href="<?php echo esc_url(kartika_url('berita')); ?>">Semua berita</a></div>
   <div class="news-grid" id="newsHome">
