@@ -105,17 +105,6 @@
   var closeLb = function () { $('#lb').hidden = true; };
   $('#lb').onclick = closeLb; document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); });
 
-  /* ---------- form SPMB → WhatsApp ---------- */
-  $('#spmbForm').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var f = e.target, err = $('#formErr'), v = function (n) { return f.elements[n].value.trim(); };
-    if (v('nama').length < 3 || v('asal').length < 3 || !/^(\+62|62|0)8\d{7,12}$/.test(v('hp').replace(/[\s-]/g, ''))) { err.textContent = 'Lengkapi nama, asal sekolah, dan nomor WhatsApp yang valid.'; return; }
-    if (!S.whatsapp) { err.textContent = 'Nomor WhatsApp sekolah belum diatur.'; return; }
-    err.textContent = '';
-    var t = 'Halo, saya ingin mendaftar SPMB ' + sp.tahun + ' di ' + S.nama + '.\nNama: ' + v('nama') + '\nAsal sekolah: ' + v('asal') + '\nNo. WA: ' + v('hp') + '\nMinat: ' + v('minat');
-    window.open('https://wa.me/' + S.whatsapp.replace(/\D/g, '') + '?text=' + encodeURIComponent(t), '_blank', 'noopener');
-  });
-
   /* ---------- grafik (SVG murni) ---------- */
   var PAL = ['#0c54f0', '#3484f6', '#5cc8ff', '#e6c887', '#9fc4ff', '#7b5cff'];
   var nice = function (m) { var p = Math.pow(10, Math.floor(Math.log10(m || 1))), n = m / p; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10) * p; };

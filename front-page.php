@@ -80,21 +80,39 @@
   <h2 class="rv">SPMB <span id="spmbTahun"></span></h2>
   <p class="sub rv"><?php echo esc_html(kartika_sp()['sub']); ?></p>
   <ol class="steps" id="alur"></ol>
-  <div class="split2 top">
-    <form class="glass form rv" id="spmbForm" novalidate>
-      <h3>Formulir Pendaftaran</h3>
+  <div class="split2 top sp-info">
+    <div class="glass box rv"><h3>Jadwal</h3><ul class="rows" id="jadwal"></ul></div>
+    <div class="glass box rv"><h3>Berkas yang disiapkan</h3><ul class="ticks" id="syarat"></ul></div>
+  </div>
+  <?php $sp = kartika_sp(); $mb = size_format(kartika_spmb_maks()); ?>
+  <form class="glass form sp-form rv" id="spmbForm" novalidate enctype="multipart/form-data">
+    <div class="sp-fh"><h3>Formulir Pendaftaran &amp; Kirim Berkas</h3><p><?php echo esc_html($sp['catatan']); ?></p></div>
+    <div class="sp-grid">
       <label>Nama calon siswa<input name="nama" required autocomplete="name"></label>
       <label>Asal SMP/MTs<input name="asal" required></label>
-      <label>No. WhatsApp<input name="hp" required inputmode="tel" autocomplete="tel"></label>
+      <label>Nama orang tua / wali<input name="ortu" autocomplete="off"></label>
+      <label>No. WhatsApp yang bisa dihubungi<input name="hp" required inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx"></label>
+      <label>Email <small>(boleh dikosongkan)</small><input name="email" type="email" autocomplete="email"></label>
       <label>Minat<select name="minat" id="minat"></select></label>
-      <button class="btn block" type="submit">Kirim lewat WhatsApp</button>
-      <p class="err" id="formErr" role="alert"></p>
-    </form>
-    <div class="rv">
-      <div class="glass box"><h3>Jadwal</h3><ul class="rows" id="jadwal"></ul></div>
-      <div class="glass box"><h3>Berkas</h3><ul class="ticks" id="syarat"></ul></div>
     </div>
-  </div>
+    <h4 class="sp-up">Unggah berkas <small>PDF, JPG, atau PNG &middot; maks. <?php echo esc_html($mb); ?> per berkas</small></h4>
+    <p class="sp-hint">Belum punya semua berkas? Tidak apa-apa, yang belum ada bisa menyusul.</p>
+    <div class="sp-files" id="spFiles">
+      <?php foreach ($sp['syarat'] as $i => $nm) { ?>
+      <label class="sp-file"><span><?php echo esc_html($nm); ?></span><input type="file" name="berkas[<?php echo (int)$i; ?>]" accept=".pdf,.jpg,.jpeg,.png,image/*,application/pdf"><em>Pilih berkas…</em></label>
+      <?php } ?>
+    </div>
+    <input type="text" name="situs" class="sp-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="sp-ok"><input type="checkbox" name="setuju" value="1"> <span>Saya menyetujui data dan berkas ini digunakan oleh panitia SPMB SMA Kartika IV-2 Jember untuk proses pendaftaran.</span></label>
+    <button class="btn block" type="submit" id="spKirim">Kirim Pendaftaran</button>
+    <p class="err" id="formErr" role="alert"></p>
+    <div class="sp-done" id="spDone" hidden></div>
+  </form>
+  <aside class="glass sp-help rv">
+    <div class="sp-help-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></div>
+    <div><h3><?php echo esc_html($sp['bantuan_judul']); ?></h3><p><?php echo esc_html($sp['bantuan_teks']); ?></p></div>
+    <?php if ($sp['wa'] !== '') { ?><a class="btn" target="_blank" rel="noopener" href="https://wa.me/<?php echo esc_attr($sp['wa']); ?>?text=<?php echo rawurlencode("Assalamu'alaikum, saya ingin bertanya tentang SPMB SMA Kartika IV-2 Jember."); ?>">Tanya Panitia via WhatsApp</a><?php } ?>
+  </aside>
 </div></section>
 <section class="sec contact" id="kontak"><div class="wrap">
   <h2 class="rv">Hubungi Kami</h2>

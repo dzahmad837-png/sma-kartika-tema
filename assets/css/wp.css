@@ -143,3 +143,30 @@ body.admin-bar .nav{top:32px}@media(max-width:782px){body.admin-bar .nav{top:46p
 @keyframes puTwinkle{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(45deg)}}
 @media(max-width:640px){.pu-orn{width:46px;height:46px}.pu-head::before{left:-60px;width:360px}.pu-sp.s3{left:60%}}
 html.rm .pu-title .pw,html.rm .pu-head .sub{opacity:1;transform:none}html.rm .pu-line i{width:100%}
+
+/* ===== SPMB: info, formulir kirim berkas, kotak bantuan ===== */
+.sp-info{margin-bottom:26px}.sp-info .box{margin-bottom:0}
+.sp-form{max-width:none;margin-bottom:24px}
+.sp-fh h3{margin:0 0 8px}.sp-fh p{margin:0 0 22px;color:var(--mut);line-height:1.65;max-width:760px}
+.sp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0 18px}
+@media(max-width:900px){.sp-grid{grid-template-columns:1fr 1fr}}@media(max-width:560px){.sp-grid{grid-template-columns:1fr}}
+.sp-form label small{font-weight:500;color:var(--mut)}
+.sp-up{margin:8px 0 4px;font-size:1.05rem;color:#fff}.sp-up small{font-weight:500;color:var(--mut);font-size:.82rem;margin-left:6px}
+.sp-hint{margin:0 0 16px;color:var(--gold);font-size:.92rem}
+.sp-files{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-bottom:20px}
+.sp-file{position:relative;display:block!important;margin:0!important;padding:16px 18px;border-radius:16px;border:1.5px dashed rgba(120,170,255,.35);background:rgba(12,84,240,.07);cursor:pointer;transition:.25s}
+.sp-file:hover{border-color:var(--cyan);background:rgba(12,84,240,.16)}
+.sp-file span{display:block;color:#fff;font-weight:700;font-size:.95rem;margin-bottom:6px}
+.sp-file em{display:block;font-style:normal;font-weight:500;color:var(--mut);font-size:.85rem;word-break:break-all}
+.sp-file input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0;padding:0}
+.sp-file.ada{border-style:solid;border-color:var(--gold);background:rgba(230,200,135,.09)}.sp-file.ada em{color:var(--gold)}
+.sp-ok{display:flex!important;gap:12px;align-items:flex-start;font-weight:500!important;color:var(--mut)!important;line-height:1.55;margin:4px 0 18px!important}
+.sp-ok input{width:20px;height:20px;margin:2px 0 0!important;flex:none;accent-color:var(--blue2)}
+.sp-hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important}
+.sp-done{text-align:center;padding:12px 6px}.sp-done h4{font-size:1.3rem;margin:0 0 10px;color:#fff}.sp-done p{color:var(--mut);margin:0 0 12px;line-height:1.6}
+.sp-kode{display:inline-block;padding:10px 26px;border-radius:14px;border:1px solid var(--gold);background:rgba(230,200,135,.1);color:var(--gold)!important;font-weight:900;font-size:1.5rem;letter-spacing:.12em}
+.sp-help{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:24px 28px}
+.sp-help>div:nth-child(2){flex:1;min-width:240px}.sp-help h3{margin:0 0 4px;font-size:1.15rem}.sp-help p{margin:0;color:var(--mut);line-height:1.6}
+.sp-help-ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--cyan));box-shadow:0 0 28px -4px var(--blue2);flex:none}
+.sp-help-ic svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round}
+.sp-form [hidden],.sp-done[hidden]{display:none!important}

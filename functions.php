@@ -1,7 +1,7 @@
 <?php
 /* Tema SMA Kartika IV-2 Jember */
 if (!defined('ABSPATH')) exit;
-define('KARTIKA_VER', '1.7.0');
+define('KARTIKA_VER', '1.8.0');
 
 require __DIR__ . '/inc/helpers.php';
 require __DIR__ . '/inc/guru.php';
@@ -12,6 +12,7 @@ require __DIR__ . '/inc/angka.php';
 require __DIR__ . '/inc/mengapa.php';
 require __DIR__ . '/inc/tunas.php';
 require __DIR__ . '/inc/spmb.php';
+require __DIR__ . '/inc/spmb-kirim.php';
 require __DIR__ . '/inc/menu.php';
 require __DIR__ . '/inc/routes.php';
 
@@ -32,6 +33,10 @@ add_action('wp_enqueue_scripts', function () {
     wp_enqueue_script('kartika-konten', $u . '/assets/js/konten.js', [], $v('/assets/js/konten.js'), true);
     wp_enqueue_script('kartika-app', $u . '/assets/js/app.js', ['kartika-konten'], $v('/assets/js/app.js'), true);
     wp_enqueue_script('kartika-wp', $u . '/assets/js/wp.js', ['kartika-app'], $v('/assets/js/wp.js'), true);
+    if (is_front_page()) {
+        wp_enqueue_script('kartika-spmb', $u . '/assets/js/spmb.js', ['kartika-app'], $v('/assets/js/spmb.js'), true);
+        wp_localize_script('kartika-spmb', 'KARTIKA_SPMB', ['ajax' => admin_url('admin-ajax.php'), 'maks' => kartika_spmb_maks()]);
+    }
 });
 
 /* kelas tambahan di <body>: halaman selain beranda memakai menu berlatar solid */

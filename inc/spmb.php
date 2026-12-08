@@ -13,6 +13,10 @@ function kartika_sp_default(): array {
         'syarat' => "Fotokopi ijazah / SKL SMP\nFotokopi Kartu Keluarga\nPas foto terbaru\nFotokopi akta kelahiran",
         'minat'  => "Umum\nTunas Kartika (calon TNI AD)",
         'wa'     => '',
+        'email'  => '',
+        'catatan' => 'Calon siswa dari luar kota dapat mengirim berkas lebih dulu dari rumah, sehingga saat daftar ulang di sekolah berkas sudah kami siapkan. Berkas asli tetap mohon dibawa saat daftar ulang.',
+        'bantuan_judul' => 'Masih bingung atau ada kendala?',
+        'bantuan_teks'  => 'Jangan sungkan bertanya, ya. Panitia SPMB kami dengan senang hati membantu Bapak/Ibu dan Ananda melalui WhatsApp.',
     ];
 }
 
@@ -21,7 +25,7 @@ function kartika_sp_raw(): array {
     $r = [];
     foreach (kartika_sp_default() as $k => $d) {
         $v = $o[$k] ?? '';
-        $r[$k] = ($k === 'wa') ? trim((string)$v) : (trim((string)$v) !== '' ? $v : $d);
+        $r[$k] = ($k === 'wa' || $k === 'email') ? trim((string)$v) : (trim((string)$v) !== '' ? $v : $d);
     }
     $r['buka'] = !isset($o['buka']) || $o['buka'] !== '0';   // bawaan: dibuka
     return $r;
@@ -37,7 +41,7 @@ function kartika_sp_pasang(string $t, array $kunci): array {
 function kartika_sp(): array {
     $r = kartika_sp_raw();
     return [
-        'tahun' => $r['tahun'], 'sub' => $r['sub'], 'buka' => $r['buka'], 'wa' => $r['wa'],
+        'tahun' => $r['tahun'], 'sub' => $r['sub'], 'buka' => $r['buka'], 'wa' => $r['wa'], 'email' => $r['email'], 'catatan' => $r['catatan'], 'bantuan_judul' => $r['bantuan_judul'], 'bantuan_teks' => $r['bantuan_teks'],
         'alur' => kartika_sp_pasang($r['alur'], ['judul', 'teks']),
         'jadwal' => kartika_sp_pasang($r['jadwal'], ['kegiatan', 'tanggal']),
         'syarat' => kartika_sp_baris($r['syarat']),
@@ -60,6 +64,10 @@ add_action('admin_menu', function () {
             $o = ['buka' => empty($in['buka']) ? '0' : '1'];
             foreach (['tahun'] as $k) $o[$k] = sanitize_text_field($in[$k] ?? '');
             $o['wa'] = preg_replace('/\D/', '', (string)($in['wa'] ?? ''));
+            $o['catatan'] = sanitize_textarea_field($in['catatan'] ?? '');
+            $o['email'] = sanitize_email($in['email'] ?? '');
+            $o['bantuan_judul'] = sanitize_text_field($in['bantuan_judul'] ?? '');
+            $o['bantuan_teks'] = sanitize_textarea_field($in['bantuan_teks'] ?? '');
             foreach (['sub', 'alur', 'jadwal', 'syarat', 'minat'] as $k) $o[$k] = sanitize_textarea_field($in[$k] ?? '');
             update_option('kartika_sp', $o, false);
             echo '<div class="notice notice-success is-dismissible"><p>Tersimpan. <a href="' . esc_url(home_url('/')) . '#spmb" target="_blank">Lihat di beranda</a></p></div>';
@@ -77,6 +85,10 @@ add_action('admin_menu', function () {
         echo $ta('syarat', 6, 'Berkas', 'Satu berkas per baris.');
         echo $ta('minat', 3, 'Pilihan minat di formulir', 'Satu pilihan per baris.');
         echo '<tr><th><label for="sp_wa">Nomor WhatsApp panitia</label></th><td><input id="sp_wa" name="sp[wa]" class="regular-text" value="' . esc_attr($r['wa']) . '" placeholder="6281234567890"><p class="description"><strong>Penting:</strong> formulir SPMB mengirim data lewat WhatsApp ke nomor ini, jadi wajib diisi. Format <code>628…</code> tanpa + dan spasi. Nomor yang sama juga dipakai tombol WhatsApp di bagian Kontak.</p></td></tr>';
+        echo '<tr><th><label for="sp_cat">Catatan di atas formulir</label></th><td><textarea id="sp_cat" name="sp[catatan]" rows="3" class="large-text">' . esc_textarea($r['catatan']) . '</textarea><p class="description">Penjelasan singkat untuk pendaftar (misalnya yang dari luar kota).</p></td></tr>';
+        echo '<tr><th><label for="sp_email">Email penerima pemberitahuan</label></th><td><input id="sp_email" name="sp[email]" type="email" class="regular-text" value="' . esc_attr($r['email']) . '" placeholder="' . esc_attr(get_option('admin_email')) . '"><p class="description">Setiap ada pendaftar baru, pemberitahuan dikirim ke email ini (kosong = email admin situs). Berkas selalu bisa dilihat di menu <strong>Pendaftar SPMB</strong>.</p></td></tr>';
+        echo '<tr><th><label for="sp_bj">Kotak bantuan: judul</label></th><td><input id="sp_bj" name="sp[bantuan_judul]" class="large-text" value="' . esc_attr($r['bantuan_judul']) . '"></td></tr>';
+        echo '<tr><th><label for="sp_bt">Kotak bantuan: kalimat</label></th><td><textarea id="sp_bt" name="sp[bantuan_teks]" rows="3" class="large-text">' . esc_textarea($r['bantuan_teks']) . '</textarea><p class="description">Tampil di bawah formulir dengan tombol WhatsApp (memakai nomor di atas).</p></td></tr>';
         echo '</table>';
         submit_button('Simpan');
         echo '</form></div>';
