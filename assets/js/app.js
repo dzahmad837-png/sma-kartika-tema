@@ -119,8 +119,8 @@
   /* ---------- grafik (SVG murni) ---------- */
   var PAL = ['#0c54f0', '#3484f6', '#5cc8ff', '#e6c887', '#9fc4ff', '#7b5cff'];
   var nice = function (m) { var p = Math.pow(10, Math.floor(Math.log10(m || 1))), n = m / p; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10) * p; };
-  function barChart(el, d) {
-    var W = 520, H = 290, L = 38, B = 36, T = 24, n = d.nilai.length, mx = nice(Math.max.apply(null, d.nilai)), bw = (W - L) / n, h = H - B - T, s = '';
+  function barChart(el, d, Hx) {
+    var W = 520, H = Hx || 290, L = 38, B = 36, T = 24, n = d.nilai.length, mx = nice(Math.max.apply(null, d.nilai)), bw = (W - L) / n, h = H - B - T, s = '';
     for (var g = 0; g <= 4; g++) { var y = T + h - h * g / 4; s += '<line x1="' + L + '" x2="' + W + '" y1="' + y + '" y2="' + y + '" stroke="rgba(120,170,255,.14)"/><text x="' + (L - 8) + '" y="' + (y + 4) + '" text-anchor="end">' + Math.round(mx * g / 4) + '</text>'; }
     d.nilai.forEach(function (v, i) {
       var bh = h * v / mx, x = L + i * bw + bw * .2, w = bw * .6;
@@ -157,7 +157,24 @@
     el.innerHTML = '<h3>' + esc(d.judul) + (thn ? ' <small>' + esc(thn) + '</small>' : '') + '</h3><ul class="hb">' + s + '</ul>' + (tot ? '<p class="hb-note">Persen dari ' + tot + ' siswa' + (thn ? ' tahun ' + esc(thn) : '') + '. Satu siswa bisa mengikuti lebih dari satu ekskul.</p>' : '');
   }
   var gs = K.grafik.siswa, tot = gs.nilai.length ? gs.nilai[gs.nilai.length - 1] : 0, thn = gs.label.length ? gs.label[gs.label.length - 1] : '';
-  barChart($('#cSiswa'), K.grafik.siswa); ekskulChart($('#cEkskul'), K.grafik.ekskul, tot, thn); lineChart($('#cPrestasi'), K.grafik.prestasi);
+  ekskulChart($('#cEkskul'), K.grafik.ekskul, tot, thn);
+  /* grafik batang dibuat setinggi kartu peminat ekskul di sebelahnya, agar bagian bawahnya tidak kosong (tata letak 2 kolom saja) */
+  function pasBatang() {
+    var c = $('#cSiswa'), e = $('#cEkskul');
+    barChart(c, K.grafik.siswa);
+    if (innerWidth <= 860 || !c.clientWidth) return;
+    var kid = e.lastElementChild; if (!kid) return;
+    var E = kid.getBoundingClientRect().bottom - e.getBoundingClientRect().top + 24;   // tinggi alami kartu ekskul (tanpa tertarik grid)
+    var lebar = c.clientWidth - 48, h3 = c.querySelector('h3');
+    var H = Math.round(520 * (E - 48 - (h3 ? h3.offsetHeight + 16 : 40)) / lebar);
+    if (H <= 290) return;
+    barChart(c, K.grafik.siswa, Math.min(H, 560));
+    var sv = c.querySelector('svg'), kurang = (E - 24) - (sv.getBoundingClientRect().bottom - c.getBoundingClientRect().top);   // koreksi sisa ruang
+    if (Math.abs(kurang) > 3) barChart(c, K.grafik.siswa, Math.max(290, Math.min(Math.round(H + 520 * kurang / lebar), 560)));
+  }
+  pasBatang();
+  addEventListener('load', pasBatang);
+  var tpb; addEventListener('resize', function () { clearTimeout(tpb); tpb = setTimeout(pasBatang, 150); }); lineChart($('#cPrestasi'), K.grafik.prestasi);
 
   /* ---------- reveal, counter ---------- */
   var count = function (b) {
