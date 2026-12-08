@@ -206,3 +206,6 @@ html.rm .pu-title .pw,html.rm .pu-head .sub{opacity:1;transform:none}html.rm .pu
 html.lite #fx,html.lite .spot{display:none!important}
 html.lite .glass,html.lite .card,html.lite .nav nav,html.lite .nav::before,html.lite .nav nav .dd{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 html.lite .nav::before{background:rgba(3,10,31,.94)}
+/* layar sentuh / mode ringan: loncat ke bagian halaman langsung, tanpa animasi gulir halus (lebih andal di perangkat lambat) */
+@media(pointer:coarse){html{scroll-behavior:auto}}
+html.lite{scroll-behavior:auto}
