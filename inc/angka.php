@@ -90,8 +90,8 @@ add_action('admin_menu', function () {
         echo '<form method="post">'; wp_nonce_field('kartika_ag', 'kartika_ag_n');
         echo '<h2>Judul bagian</h2><table class="form-table">' . $i('judul', 'Judul') . $i('sub', 'Keterangan') . '</table>';
         echo '<h2>Angka ringkas (4 kotak)</h2><table class="form-table">' . $f('ringkas', 5, 'Label | Nilai | Akhiran') . '</table><p class="description">Akhiran boleh dikosongkan; contoh <code>Alumni | 2500 | +</code> menampilkan “2.500+”. Maksimal 4 baris.</p>';
-        echo '<h2>Grafik batang</h2><table class="form-table">' . $i('g1_judul', 'Judul') . $f('g1', 7, 'Data') . '</table>';
-        echo '<h2>Grafik lingkaran</h2><table class="form-table">' . $i('g2_judul', 'Judul') . $f('g2', 7, 'Data') . '</table>';
+        echo '<h2>Grafik batang (jumlah siswa per tahun)</h2><table class="form-table">' . $i('g1_judul', 'Judul') . $f('g1', 7, 'Data') . '</table>';
+        echo '<h2>Peminat ekstrakurikuler</h2><p class="description">Isi dengan <strong>jumlah siswa peminat tiap ekskul</strong> (satu siswa boleh mengikuti lebih dari satu ekskul, jadi jumlahnya tidak harus sama dengan total siswa). Persentase dihitung dari <strong>jumlah siswa tahun terbaru</strong>, yaitu data paling bawah di grafik batang, dan tahunnya ikut tampil otomatis.</p><table class="form-table">' . $i('g2_judul', 'Judul') . $f('g2', 7, 'Data') . '</table>';
         echo '<h2>Grafik garis</h2><table class="form-table">' . $i('g3_judul', 'Judul') . $f('g3', 7, 'Data') . '</table>';
         submit_button('Simpan');
         echo '</form></div>';

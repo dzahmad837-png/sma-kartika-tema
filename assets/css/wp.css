@@ -102,3 +102,13 @@ body.admin-bar .nav{top:32px}@media(max-width:782px){body.admin-bar .nav{top:46p
 @media(max-width:640px){.vm-visi{grid-template-columns:1fr}.vm-first{grid-template-columns:1fr}
  .vm-misi::before{left:19px}.vm-misi li,.vm-misi li:nth-child(even){width:100%;margin-left:0;padding:0 0 18px 56px}
  .vm-dot,.vm-misi li:nth-child(even) .vm-dot{left:0;right:auto}}
+
+/* peminat ekskul (batang mendatar, dibanding jumlah siswa) */
+.chart h3 small{font-size:.7em;font-weight:600;color:var(--gold,#e6c887);margin-left:6px}
+.hb{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.hb-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:.95rem;color:var(--mut)}
+.hb-top b{color:#fff;font-weight:700;white-space:nowrap}.hb-top em{font-style:normal;font-weight:600;color:var(--gold,#e6c887);margin-left:8px}
+.hb-track{height:12px;border-radius:99px;background:rgba(120,170,255,.12);margin-top:6px;overflow:hidden}
+.hb-bar{display:block;height:100%;border-radius:99px;transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.2,.9,.2,1)}
+.in .hb-bar{transform:none}html.rm .hb-bar{transform:none}
+.hb-note{margin:16px 0 0;font-size:.8rem;color:var(--mut);opacity:.85}

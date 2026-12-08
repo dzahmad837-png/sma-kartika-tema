@@ -147,7 +147,17 @@
     P.forEach(function (p, i) { s += '<g class="pt"><circle cx="' + p[0] + '" cy="' + p[1] + '" r="6" fill="#030a1f" stroke="#e6c887" stroke-width="3"><title>' + esc(d.label[i]) + ': ' + d.nilai[i] + '</title></circle><text class="val" x="' + p[0] + '" y="' + (p[1] - 14) + '" text-anchor="middle">' + d.nilai[i] + '</text></g><text x="' + p[0] + '" y="' + (H - 12) + '" text-anchor="middle">' + esc(d.label[i]) + '</text>'; });
     el.innerHTML = '<h3>' + esc(d.judul) + '</h3><svg viewBox="0 0 ' + W + ' ' + H + '"><defs><linearGradient id="lg' + el.id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3484f6" stop-opacity=".45"/><stop offset="1" stop-color="#3484f6" stop-opacity="0"/></linearGradient></defs>' + s + '</svg>';
   }
-  barChart($('#cSiswa'), K.grafik.siswa); donutChart($('#cEkskul'), K.grafik.ekskul); lineChart($('#cPrestasi'), K.grafik.prestasi);
+  /* peminat ekskul: satu siswa boleh ikut lebih dari satu ekskul, jadi tiap batang dibandingkan dengan jumlah siswa tahun terbaru (data terakhir grafik batang), bukan dengan jumlah semua peminat */
+  function ekskulChart(el, d, tot, thn) {
+    var s = '';
+    d.nilai.forEach(function (v, i) {
+      var p = tot ? v / tot * 100 : 0, c = PAL[i % PAL.length];
+      s += '<li><div class="hb-top"><span>' + esc(d.label[i]) + '</span><b>' + v + ' siswa<em>' + (tot ? Math.round(p) + '%' : '') + '</em></b></div><div class="hb-track"><i class="hb-bar" style="width:' + Math.min(p, 100) + '%;background:' + c + ';transition-delay:' + i * .1 + 's" title="' + esc(d.label[i]) + ': ' + v + ' siswa"></i></div></li>';
+    });
+    el.innerHTML = '<h3>' + esc(d.judul) + (thn ? ' <small>' + esc(thn) + '</small>' : '') + '</h3><ul class="hb">' + s + '</ul>' + (tot ? '<p class="hb-note">Persen dari ' + tot + ' siswa' + (thn ? ' tahun ' + esc(thn) : '') + '. Satu siswa bisa mengikuti lebih dari satu ekskul.</p>' : '');
+  }
+  var gs = K.grafik.siswa, tot = gs.nilai.length ? gs.nilai[gs.nilai.length - 1] : 0, thn = gs.label.length ? gs.label[gs.label.length - 1] : '';
+  barChart($('#cSiswa'), K.grafik.siswa); ekskulChart($('#cEkskul'), K.grafik.ekskul, tot, thn); lineChart($('#cPrestasi'), K.grafik.prestasi);
 
   /* ---------- reveal, counter ---------- */
   var count = function (b) {
