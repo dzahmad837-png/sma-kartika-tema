@@ -38,7 +38,7 @@
     <h3 class="big" id="tunasJudul"></h3>
     <p class="sub" id="tunasTeks"></p>
     <ul class="ticks" id="tunasPoin"></ul>
-    <a class="btn" href="#spmb">Gabung Tunas Kartika</a>
+    <a class="btn" href="#spmb"><?php echo esc_html(kartika_tg()['tombol']); ?></a>
   </div>
   <div class="tunas-art rv" id="tunasArt"><div class="frame tilt"><img src="<?php echo kartika_asset('png/logo.png'); ?>" alt="" class="wm"></div></div>
   </div>

@@ -69,7 +69,7 @@
   $('#tunasJudul').textContent = K.tunas.judul;
   $('#tunasTeks').textContent = K.tunas.teks;
   $('#tunasPoin').innerHTML = K.tunas.poin.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('');
-  if (K.tunas.foto) $('.frame').insertAdjacentHTML('afterbegin', '<img src="' + esc(A(K.tunas.foto)) + '" alt="' + esc(K.tunas.judul) + '">');
+  if (K.tunas.foto) { $('.frame').insertAdjacentHTML('afterbegin', '<img src="' + esc(A(K.tunas.foto)) + '" alt="' + esc(K.tunas.judul) + '">'); var wm = $('.frame .wm'); if (wm.parentNode) wm.parentNode.removeChild(wm); }  // foto menggantikan logo
 
   var sp = K.spmb;
   $('#spmbTahun').textContent = sp.tahun;
