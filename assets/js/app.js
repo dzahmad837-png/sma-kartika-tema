@@ -191,7 +191,7 @@
 
   /* layar sentuh besar (IFP/PID): ketukan pertama pada menu berisi submenu membuka submenu, ketukan kedua baru pindah halaman */
   var sentuh = false, koarse = matchMedia('(hover: none), (pointer: coarse)');
-  document.addEventListener('pointerdown', function (e) { sentuh = e.pointerType === 'touch' || e.pointerType === 'pen'; }, { passive: true, capture: true });
+  document.addEventListener('pointerdown', function (e) { sentuh = e.pointerType === 'touch' || e.pointerType === 'pen'; document.documentElement.classList.toggle('touch', sentuh); }, { passive: true, capture: true });   // kelas .touch: submenu dikendalikan ketukan, bukan hover/fokus
   var tutupDd = function () { $$('.has-dd.buka').forEach(function (x) { x.classList.remove('buka'); }); };
   $$('.has-dd > a').forEach(function (a) {
     a.addEventListener('click', function (e) {

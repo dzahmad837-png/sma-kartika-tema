@@ -209,3 +209,12 @@ html.lite .nav::before{background:rgba(3,10,31,.94)}
 /* layar sentuh / mode ringan: loncat ke bagian halaman langsung, tanpa animasi gulir halus (lebih andal di perangkat lambat) */
 @media(pointer:coarse){html{scroll-behavior:auto}}
 html.lite{scroll-behavior:auto}
+
+/* sentuh: submenu hanya dibuka/ditutup oleh ketukan (hover & fokus tidak andal di layar IFP), target ketuk lebih besar */
+@media(min-width:1261px){
+ .touch .nav nav .has-dd:hover .dd,.touch .nav nav .has-dd:focus-within .dd{display:none}
+ .touch .nav nav .has-dd.buka .dd{display:flex}
+ .touch .nav nav .dd{padding:10px;gap:6px;min-width:280px}
+ .touch .nav nav .dd a{padding:16px 20px;font-size:1.1rem}
+ .touch .nav nav>a,.touch .nav nav .dd-t{padding:14px 16px;font-size:1rem}
+}
