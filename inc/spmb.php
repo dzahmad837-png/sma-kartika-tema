@@ -14,6 +14,7 @@ function kartika_sp_default(): array {
         'minat'  => "Umum\nTunas Kartika (calon TNI AD)",
         'wa'     => '',
         'email'  => '',
+        'cek'    => 'peringatan',
         'catatan' => 'Calon siswa dari luar kota dapat mengirim berkas lebih dulu dari rumah, sehingga saat daftar ulang di sekolah berkas sudah kami siapkan. Berkas asli tetap mohon dibawa saat daftar ulang.',
         'bantuan_judul' => 'Masih bingung atau ada kendala?',
         'bantuan_teks'  => 'Jangan sungkan bertanya, ya. Panitia SPMB kami dengan senang hati membantu Bapak/Ibu dan Ananda melalui WhatsApp.',
@@ -41,7 +42,7 @@ function kartika_sp_pasang(string $t, array $kunci): array {
 function kartika_sp(): array {
     $r = kartika_sp_raw();
     return [
-        'tahun' => $r['tahun'], 'sub' => $r['sub'], 'buka' => $r['buka'], 'wa' => $r['wa'], 'email' => $r['email'], 'catatan' => $r['catatan'], 'bantuan_judul' => $r['bantuan_judul'], 'bantuan_teks' => $r['bantuan_teks'],
+        'tahun' => $r['tahun'], 'sub' => $r['sub'], 'buka' => $r['buka'], 'wa' => $r['wa'], 'email' => $r['email'], 'cek' => $r['cek'], 'catatan' => $r['catatan'], 'bantuan_judul' => $r['bantuan_judul'], 'bantuan_teks' => $r['bantuan_teks'],
         'alur' => kartika_sp_pasang($r['alur'], ['judul', 'teks']),
         'jadwal' => kartika_sp_pasang($r['jadwal'], ['kegiatan', 'tanggal']),
         'syarat' => kartika_sp_baris($r['syarat']),
@@ -65,6 +66,7 @@ add_action('admin_menu', function () {
             foreach (['tahun'] as $k) $o[$k] = sanitize_text_field($in[$k] ?? '');
             $o['wa'] = preg_replace('/\D/', '', (string)($in['wa'] ?? ''));
             $o['catatan'] = sanitize_textarea_field($in['catatan'] ?? '');
+            $o['cek'] = in_array($in['cek'] ?? '', ['peringatan', 'ketat', 'mati'], true) ? $in['cek'] : 'peringatan';
             $o['email'] = sanitize_email($in['email'] ?? '');
             $o['bantuan_judul'] = sanitize_text_field($in['bantuan_judul'] ?? '');
             $o['bantuan_teks'] = sanitize_textarea_field($in['bantuan_teks'] ?? '');
@@ -85,6 +87,9 @@ add_action('admin_menu', function () {
         echo $ta('syarat', 6, 'Berkas', 'Satu berkas per baris.');
         echo $ta('minat', 3, 'Pilihan minat di formulir', 'Satu pilihan per baris.');
         echo '<tr><th><label for="sp_wa">Nomor WhatsApp panitia</label></th><td><input id="sp_wa" name="sp[wa]" class="regular-text" value="' . esc_attr($r['wa']) . '" placeholder="6281234567890"><p class="description"><strong>Penting:</strong> formulir SPMB mengirim data lewat WhatsApp ke nomor ini, jadi wajib diisi. Format <code>628…</code> tanpa + dan spasi. Nomor yang sama juga dipakai tombol WhatsApp di bagian Kontak.</p></td></tr>';
+        echo '<tr><th><label for="sp_cek">Pemeriksaan kejelasan foto</label></th><td><select id="sp_cek" name="sp[cek]">';
+        foreach (['peringatan' => 'Beri peringatan, pendaftar boleh tetap mengirim (disarankan)', 'ketat' => 'Wajib lolos: berkas kurang jelas tidak bisa dikirim', 'mati' => 'Nonaktif'] as $k => $l) echo '<option value="' . $k . '"' . selected($r['cek'], $k, false) . '>' . esc_html($l) . '</option>';
+        echo '</select><p class="description">Foto yang dipilih diperiksa otomatis di HP/komputer pendaftar sebelum dikirim: buram, terlalu gelap, atau ukuran terlalu kecil. Pemeriksaan ini perkiraan, bisa keliru pada foto tertentu, karena itu mode “peringatan” memberi pendaftar pilihan “Tetap kirim”. Berkas PDF tidak diperiksa. Berkas yang namanya memuat kata “foto” (misal “Pas foto terbaru”) diperiksa dengan ambang lebih longgar.</p></td></tr>';
         echo '<tr><th><label for="sp_cat">Catatan di atas formulir</label></th><td><textarea id="sp_cat" name="sp[catatan]" rows="3" class="large-text">' . esc_textarea($r['catatan']) . '</textarea><p class="description">Penjelasan singkat untuk pendaftar (misalnya yang dari luar kota).</p></td></tr>';
         echo '<tr><th><label for="sp_email">Email penerima pemberitahuan</label></th><td><input id="sp_email" name="sp[email]" type="email" class="regular-text" value="' . esc_attr($r['email']) . '" placeholder="' . esc_attr(get_option('admin_email')) . '"><p class="description">Setiap ada pendaftar baru, pemberitahuan dikirim ke email ini (kosong = email admin situs). Berkas selalu bisa dilihat di menu <strong>Pendaftar SPMB</strong>.</p></td></tr>';
         echo '<tr><th><label for="sp_bj">Kotak bantuan: judul</label></th><td><input id="sp_bj" name="sp[bantuan_judul]" class="large-text" value="' . esc_attr($r['bantuan_judul']) . '"></td></tr>';

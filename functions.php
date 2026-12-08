@@ -1,7 +1,7 @@
 <?php
 /* Tema SMA Kartika IV-2 Jember */
 if (!defined('ABSPATH')) exit;
-define('KARTIKA_VER', '1.8.0');
+define('KARTIKA_VER', '1.9.0');
 
 require __DIR__ . '/inc/helpers.php';
 require __DIR__ . '/inc/guru.php';
@@ -35,7 +35,7 @@ add_action('wp_enqueue_scripts', function () {
     wp_enqueue_script('kartika-wp', $u . '/assets/js/wp.js', ['kartika-app'], $v('/assets/js/wp.js'), true);
     if (is_front_page()) {
         wp_enqueue_script('kartika-spmb', $u . '/assets/js/spmb.js', ['kartika-app'], $v('/assets/js/spmb.js'), true);
-        wp_localize_script('kartika-spmb', 'KARTIKA_SPMB', ['ajax' => admin_url('admin-ajax.php'), 'maks' => kartika_spmb_maks()]);
+        wp_localize_script('kartika-spmb', 'KARTIKA_SPMB', ['ajax' => admin_url('admin-ajax.php'), 'maks' => kartika_spmb_maks(), 'cek' => kartika_sp()['cek']]);
     }
 });
 

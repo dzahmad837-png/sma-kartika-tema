@@ -87,7 +87,11 @@
   <?php $sp = kartika_sp(); $mb = size_format(kartika_spmb_maks()); ?>
   <form class="glass form sp-form rv" id="spmbForm" novalidate enctype="multipart/form-data">
     <div class="sp-fh"><h3>Formulir Pendaftaran &amp; Kirim Berkas</h3><p><?php echo esc_html($sp['catatan']); ?></p></div>
-    <div class="sp-grid">
+    <div class="sp-susul" hidden>
+      <p>Masukkan <strong>kode pendaftaran</strong> (contoh SPMB-ABC123) dan nomor WhatsApp yang dulu didaftarkan, lalu pilih berkas yang ingin dilengkapi atau diperbaiki.</p>
+      <div class="sp-grid"><label>Kode pendaftaran<input name="kode" autocomplete="off" placeholder="SPMB-XXXXXX"></label><label>No. WhatsApp saat mendaftar<input name="hp2" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx"></label></div>
+    </div>
+    <div class="sp-grid sp-data">
       <label>Nama calon siswa<input name="nama" required autocomplete="name"></label>
       <label>Asal SMP/MTs<input name="asal" required></label>
       <label>Nama orang tua / wali<input name="ortu" autocomplete="off"></label>
@@ -98,13 +102,26 @@
     <h4 class="sp-up">Unggah berkas <small>PDF, JPG, atau PNG &middot; maks. <?php echo esc_html($mb); ?> per berkas</small></h4>
     <p class="sp-hint">Belum punya semua berkas? Tidak apa-apa, yang belum ada bisa menyusul.</p>
     <div class="sp-files" id="spFiles">
-      <?php foreach ($sp['syarat'] as $i => $nm) { ?>
-      <label class="sp-file"><span><?php echo esc_html($nm); ?></span><input type="file" name="berkas[<?php echo (int)$i; ?>]" accept=".pdf,.jpg,.jpeg,.png,image/*,application/pdf"><em>Pilih berkas…</em></label>
+      <?php foreach ($sp['syarat'] as $i => $nm) { $jenis = preg_match('/\bfoto\b/i', $nm) ? 'foto' : 'dok'; ?>
+      <div class="sp-file" data-i="<?php echo (int)$i; ?>" data-jenis="<?php echo $jenis; ?>" data-nama="<?php echo esc_attr($nm); ?>">
+        <span class="sp-nm"><?php echo esc_html($nm); ?></span>
+        <div class="sp-pv" hidden><img alt=""><i class="sp-pdf" hidden>PDF</i></div>
+        <em class="sp-fn">Belum ada berkas</em>
+        <div class="sp-st" hidden></div>
+        <div class="sp-btns">
+          <button type="button" class="sp-b sp-cam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3.5"/></svg>Foto dengan kamera</button>
+          <button type="button" class="sp-b sp-pick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>Pilih dari galeri / berkas</button>
+          <button type="button" class="sp-b sp-del" hidden>Hapus</button>
+        </div>
+        <input type="file" class="sp-in-pick" accept=".pdf,.jpg,.jpeg,.png,image/jpeg,image/png,application/pdf" hidden>
+        <input type="file" class="sp-in-cam" accept="image/*" capture="environment" hidden>
+      </div>
       <?php } ?>
     </div>
     <input type="text" name="situs" class="sp-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <label class="sp-ok"><input type="checkbox" name="setuju" value="1"> <span>Saya menyetujui data dan berkas ini digunakan oleh panitia SPMB SMA Kartika IV-2 Jember untuk proses pendaftaran.</span></label>
     <button class="btn block" type="submit" id="spKirim">Kirim Pendaftaran</button>
+    <p class="sp-toggle-w"><button type="button" class="sp-toggle" id="spToggle">Sudah mendaftar? Lengkapi atau perbaiki berkas</button></p>
     <p class="err" id="formErr" role="alert"></p>
     <div class="sp-done" id="spDone" hidden></div>
   </form>
