@@ -61,3 +61,15 @@ add_action('switch_theme', fn() => flush_rewrite_rules());
 add_action('wp_head', function () {
     echo '<script>window.KARTIKA_BASE=' . wp_json_encode(trailingslashit(get_template_directory_uri())) . ';</script>' . "\n";
 }, 2);
+
+/* ===== Situs uji (alamat berawalan "baru."): matikan pembaruan otomatis di latar belakang (inti WordPress, plugin, tema, terjemahan),
+   agar situs tidak mendadak masuk mode pemeliharaan saat sedang dicoba. Situs utama TIDAK terpengaruh (tetap menerima pembaruan keamanan).
+   Pembaruan manual dari wp-admin tetap bisa dilakukan. ===== */
+function kartika_situs_uji(): bool {
+    $h = (string)wp_parse_url(home_url(), PHP_URL_HOST);
+    return strpos($h, 'baru.') === 0;
+}
+if (kartika_situs_uji()) {
+    add_filter('automatic_updater_disabled', '__return_true');
+    foreach (['auto_update_core', 'auto_update_plugin', 'auto_update_theme', 'auto_update_translation', 'allow_minor_auto_core_updates', 'allow_major_auto_core_updates', 'allow_dev_auto_core_updates'] as $f) add_filter($f, '__return_false');
+}
