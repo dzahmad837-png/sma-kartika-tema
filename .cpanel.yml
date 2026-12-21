@@ -1,8 +1,11 @@
 ---
 deployment:
   tasks:
-    # TAHAP UJI: tema dipasang ke WordPress subdomain baru.smakartikajember.my.id
-    # (nanti diganti ke $HOME/public_html/wp-content/themes/kartika untuk situs utama)
+    # Tema dipasang ke situs baru (uji) DAN situs utama. Mengunggah tema TIDAK mengaktifkannya:
+    # situs utama tetap memakai tema lamanya sampai Anda klik "Aktifkan" di wp-admin.
     - export DEPLOYPATH=/home/smakarti/baru.smakartikajember.my.id/wp-content/themes/kartika
+    - /bin/mkdir -p $DEPLOYPATH
+    - /bin/cp -Rf ./* $DEPLOYPATH/
+    - export DEPLOYPATH=/home/smakarti/public_html/wp-content/themes/kartika
     - /bin/mkdir -p $DEPLOYPATH
     - /bin/cp -Rf ./* $DEPLOYPATH/
