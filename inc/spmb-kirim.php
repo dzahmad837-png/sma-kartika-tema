@@ -81,6 +81,12 @@ function kartika_spmb_simpan_berkas(array $berkas): array {
 
 function kartika_spmb_norm_hp(string $h): string { $h = preg_replace('/\D/', '', $h); return preg_replace('/^62/', '0', $h); }
 
+/* kirim email dengan aman: hosting tertentu mematikan fungsi mail() PHP, dan itu tidak boleh menggagalkan pendaftaran */
+function kartika_email($ke, string $judul, string $isi): bool {
+    try { return (bool)wp_mail($ke, $judul, $isi); }
+    catch (\Throwable $e) { error_log('Kartika SPMB: email gagal terkirim: ' . $e->getMessage()); return false; }
+}
+
 function kartika_spmb_kirim() {
     $sp = kartika_sp();
     if (!$sp['buka']) kartika_spmb_gagal('Mohon maaf, pendaftaran sedang ditutup.');
@@ -113,7 +119,7 @@ function kartika_spmb_kirim() {
     /* email ke panitia (gagal kirim tidak mengganggu: data tetap tersimpan di wp-admin) */
     $tujuan = $sp['email'] ?: get_option('admin_email');
     $isi = "Ada pendaftar SPMB {$sp['tahun']} baru lewat website.\n\nKode: $kode\nNama: $nama\nAsal sekolah: $asal\nOrang tua/wali: " . ($ortu ?: '-') . "\nWhatsApp: $hp\nEmail: " . ($email ?: '-') . "\nMinat: $minat\nBerkas diunggah: " . count($simpan) . "\n\nLihat & unduh berkas:\n" . admin_url('post.php?post=' . $pid . '&action=edit') . "\n";
-    @wp_mail($tujuan, '[SPMB] ' . $nama . ' (' . $kode . ')', $isi);
+    kartika_email($tujuan, '[SPMB] ' . $nama . ' (' . $kode . ')', $isi);
 
     $wa = '';
     if ($sp['wa'] !== '') $wa = 'https://wa.me/' . $sp['wa'] . '?text=' . rawurlencode("Assalamu'alaikum, saya sudah mengirim berkas SPMB lewat website SMA Kartika IV-2 Jember.\nKode: $kode\nNama calon siswa: $nama");
@@ -150,7 +156,7 @@ function kartika_spmb_susulan() {
     }
     $d['berkas'] = array_values($lama);
     update_post_meta($pid, 'k_data', $d); update_post_meta($pid, 'k_flag', $flag); update_post_meta($pid, 'k_status', 'periksa');
-    @wp_mail($sp['email'] ?: get_option('admin_email'), '[SPMB] Berkas susulan: ' . ($d['nama'] ?? '') . ' (' . $kode . ')', "Pendaftar mengirim berkas susulan/perbaikan.\n\nKode: $kode\nNama: " . ($d['nama'] ?? '') . "\nBerkas: " . implode(', ', $nama) . "\n\nLihat & unduh:\n" . admin_url('post.php?post=' . $pid . '&action=edit') . "\n");
+    kartika_email($sp['email'] ?: get_option('admin_email'), '[SPMB] Berkas susulan: ' . ($d['nama'] ?? '') . ' (' . $kode . ')', "Pendaftar mengirim berkas susulan/perbaikan.\n\nKode: $kode\nNama: " . ($d['nama'] ?? '') . "\nBerkas: " . implode(', ', $nama) . "\n\nLihat & unduh:\n" . admin_url('post.php?post=' . $pid . '&action=edit') . "\n");
     wp_send_json(['ok' => true, 'berkas' => $nama, 'nama' => $d['nama'] ?? '']);
 }
 
