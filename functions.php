@@ -74,3 +74,18 @@ if (kartika_situs_uji()) {
     add_filter('automatic_updater_disabled', '__return_true');
     foreach (['auto_update_core', 'auto_update_plugin', 'auto_update_theme', 'auto_update_translation', 'allow_minor_auto_core_updates', 'allow_major_auto_core_updates', 'allow_dev_auto_core_updates'] as $f) add_filter($f, '__return_false');
 }
+
+/* ===== Pengerasan keamanan ringan ===== */
+remove_action('wp_head', 'wp_generator');
+add_filter('the_generator', '__return_empty_string');
+add_action('send_headers', function () {
+    if (headers_sent() || is_admin()) return;
+    $sudah = array_map('strtolower', array_map(fn($h) => strtolower(strtok($h, ':')), headers_list()));
+    $set = [
+        'X-Content-Type-Options' => 'nosniff',
+        'X-Frame-Options' => 'SAMEORIGIN',
+        'Referrer-Policy' => 'strict-origin-when-cross-origin',
+        'Permissions-Policy' => 'camera=(self), microphone=(), geolocation=(), payment=()',
+    ];
+    foreach ($set as $k => $v) if (!in_array(strtolower($k), $sudah, true)) header($k . ': ' . $v);
+});
