@@ -70,9 +70,9 @@
 <section class="sec" id="galeri"><div class="wrap">
   <div class="sec-head rv"><div><h2>Galeri Kegiatan</h2><p class="sub">Dokumentasi dari setiap kegiatan, otomatis dari berita.</p></div><a class="btn ghost" href="<?php echo esc_url(kartika_url('galeri')); ?>">Buka galeri</a></div>
   <div class="masonry" id="galHome">
-    <?php $gq = new WP_Query(['post_type' => 'post', 'posts_per_page' => 6, 'ignore_sticky_posts' => true, 'meta_key' => '_thumbnail_id']);
-    while ($gq->have_posts()) { $gq->the_post(); $im = wp_get_attachment_image_src(get_post_thumbnail_id(), 'large'); $th = wp_get_attachment_image_src(get_post_thumbnail_id(), 'medium_large'); if (!$im) continue; ?>
-      <figure class="rv" data-src="<?php echo esc_url($im[0]); ?>" data-cap="<?php echo esc_attr(get_the_title()); ?>" data-href="<?php the_permalink(); ?>"><img loading="lazy" src="<?php echo esc_url($th ? $th[0] : $im[0]); ?>" alt="<?php echo esc_attr(get_the_title()); ?>"><figcaption><?php the_title(); ?></figcaption></figure>
+    <?php $gq = new WP_Query(['post_type' => 'post', 'posts_per_page' => 14, 'ignore_sticky_posts' => true, 'no_found_rows' => true]); $gn = 0;
+    while ($gq->have_posts() && $gn < 6) { $gq->the_post(); $gd = kartika_gambar_depan(); if (!$gd) continue; $gn++; ?>
+      <figure class="rv" data-src="<?php echo esc_url($gd['file']); ?>" data-cap="<?php echo esc_attr(get_the_title()); ?>" data-href="<?php the_permalink(); ?>"><img loading="lazy" src="<?php echo esc_url($gd['th']); ?>" alt="<?php echo esc_attr(get_the_title()); ?>"><figcaption><?php the_title(); ?></figcaption></figure>
     <?php } wp_reset_postdata(); ?>
   </div>
 </div></section>

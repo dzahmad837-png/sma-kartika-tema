@@ -58,6 +58,17 @@ function kartika_images(string $html): array {
     return $out;
 }
 
+/* gambar sampul untuk kartu/galeri: gambar unggulan; bila tidak ada, foto pertama di isi berita */
+function kartika_gambar_depan($post = null): array {
+    $p = get_post($post); if (!$p) return [];
+    if ($tid = get_post_thumbnail_id($p)) {
+        $l = wp_get_attachment_image_src($tid, 'large'); $t = wp_get_attachment_image_src($tid, 'medium_large');
+        if ($l) return ['file' => $l[0], 'th' => $t ? $t[0] : $l[0]];
+    }
+    $im = kartika_images($p->post_content);
+    return $im ? ['file' => $im[0]['file'], 'th' => $im[0]['th']] : [];
+}
+
 /* gambar unggulan + gambar di isi + video YouTube milik satu tulisan (dibaca dari isi mentah: cepat) */
 function kartika_post_media(WP_Post $p): array {
     $foto = []; $seen = [];
