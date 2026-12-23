@@ -30,6 +30,13 @@ add_action('admin_init', function () {
     update_option('kartika_prestasi_awal', 1, false);
 });
 
+/* hasil pemindahan ditampilkan kepada administrator */
+function kartika_pindah_pesan(string $pesan): void {
+    add_action('admin_notices', function () use ($pesan) {
+        echo '<div class="notice notice-info"><p><strong>Pemindahan artikel Babinsa</strong> ' . esc_html($pesan) . '</p></div>';
+    });
+}
+
 /* ambil judul, teks, dan foto dari data Elementor, sesuai urutan tampil */
 function kartika_elementor_html(int $id): string {
     $data = json_decode((string) get_post_meta($id, '_elementor_data', true), true);
@@ -57,11 +64,21 @@ function kartika_elementor_html(int $id): string {
 add_action('admin_init', function () {
     if (wp_doing_ajax() || !current_user_can('manage_options') || get_option('kartika_babinsa_pindah')) return;
     $hal = get_page_by_path('prestasi');
-    if (!$hal) return;
-    /* isi halaman Elementor tersimpan di _elementor_data; isi biasa hanya cadangan */
-    $sumber = kartika_elementor_html($hal->ID);
-    if (mb_stripos($sumber, 'Babinsa') === false) $sumber = $hal->post_content;
-    if (mb_stripos($sumber, 'Babinsa') === false) return;
+    if (!$hal) { kartika_pindah_pesan('gagal: halaman dengan alamat /prestasi/ tidak ditemukan.'); return; }
+    /* tiga sumber isi, dipakai yang pertama memuat artikelnya */
+    $data = kartika_elementor_html($hal->ID);
+    $sumber = '';
+    if (mb_stripos($data, 'Babinsa') !== false) $sumber = $data;
+    elseif (mb_stripos($hal->post_content, 'Babinsa') !== false) $sumber = $hal->post_content;
+    elseif (class_exists('\\Elementor\\Plugin')) {
+        $tampil = (string) \Elementor\Plugin::instance()->frontend->get_builder_content($hal->ID);
+        if (mb_stripos($tampil, 'Babinsa') !== false) $sumber = $tampil;
+    }
+    if ($sumber === '') {
+        if (trim($hal->post_content) !== '' || $data !== '')
+            kartika_pindah_pesan('dilewati: artikel tidak terbaca (halaman ' . $hal->ID . ', data Elementor ' . strlen($data) . ' karakter, isi biasa ' . strlen($hal->post_content) . ' karakter).');
+        return;
+    }
 
     $isi = preg_replace('#<(style|script)\b[^>]*>.*?</\1>#is', '', $sumber);
     $isi = wp_kses($isi, ['p' => [], 'br' => [], 'h2' => [], 'h3' => [], 'strong' => [], 'b' => [], 'em' => [], 'i' => [], 'ul' => [], 'ol' => [], 'li' => [],
@@ -75,13 +92,14 @@ add_action('admin_init', function () {
     }
     $baru = wp_insert_post(wp_slash(['post_type' => 'post', 'post_status' => 'publish', 'post_title' => $judul, 'post_content' => $isi,
         'post_date' => $hal->post_date, 'post_author' => $hal->post_author]), true);
-    if (is_wp_error($baru)) return;
+    if (is_wp_error($baru)) { kartika_pindah_pesan('gagal: ' . $baru->get_error_message()); return; }
     if (preg_match('/wp-image-(\d+)/', $isi, $g) && wp_attachment_is_image((int) $g[1])) set_post_thumbnail($baru, (int) $g[1]);
 
     update_post_meta($hal->ID, '_kartika_cadangan', wp_slash($hal->post_content));
     delete_post_meta($hal->ID, '_elementor_edit_mode');   // agar Elementor tidak menampilkan lagi isi lamanya
     wp_update_post(['ID' => $hal->ID, 'post_content' => '']);
     update_option('kartika_babinsa_pindah', 1, false);
+    kartika_pindah_pesan('berhasil. Artikel sekarang ada di menu Pos.');
 });
 
 /* ===== Jumlah penghargaan per berita =====
