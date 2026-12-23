@@ -140,7 +140,11 @@
     Promise.all(adaBerkas.map(function (s) {
       return kecilkan(s.file).then(function (x) { fd.append('berkas[' + s.i + ']', x, x.name); if (s.masalah.length && s.lanjut) fd.append('cek[' + s.i + ']', s.masalah.join(',')); });
     })).then(function () { return fetch(C.ajax, { method: 'POST', body: fd, credentials: 'same-origin' }); })
-      .then(function (r) { return r.json().catch(function () { return { ok: false, pesan: 'Maaf, terjadi kendala. Mohon coba lagi, atau hubungi panitia lewat WhatsApp.' }; }); })
+      .then(function (r) { return r.text().then(function (t) {
+        /* tahan terhadap teks liar (mis. peringatan plugin lain) yang tercetak sebelum JSON */
+        var i = t.indexOf('{"ok"'); if (i < 0) i = t.indexOf('{');
+        try { return JSON.parse(i > 0 ? t.slice(i) : t); } catch (e) { return { ok: false, pesan: 'Maaf, terjadi kendala. Mohon coba lagi, atau hubungi panitia lewat WhatsApp.' }; }
+      }); })
       .then(function (j) {
         btn.disabled = false; btn.textContent = teksBtn;
         if (!j.ok) { err.textContent = j.pesan || 'Maaf, terjadi kendala. Mohon coba lagi.'; return; }

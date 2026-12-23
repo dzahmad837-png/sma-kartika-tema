@@ -44,7 +44,10 @@ add_action('init', function () {
 add_action('wp_ajax_nopriv_kartika_spmb_kirim', 'kartika_spmb_kirim');
 add_action('wp_ajax_kartika_spmb_kirim', 'kartika_spmb_kirim');
 
-function kartika_spmb_gagal(string $pesan, int $kode = 400) { wp_send_json(['ok' => false, 'pesan' => $pesan], $kode); }
+/* keluaran JSON yang bersih: buang teks liar (mis. galat database plugin lain) yang sempat tercetak sebelum JSON */
+function kartika_spmb_json(array $d, int $kode = 200) { while (ob_get_level() > 0) @ob_end_clean(); wp_send_json($d, $kode); }
+function kartika_spmb_awal() { global $wpdb; if ($wpdb) { $wpdb->hide_errors(); $wpdb->suppress_errors(true); } @ini_set('display_errors', '0'); ob_start(); }
+function kartika_spmb_gagal(string $pesan, int $kode = 400) { kartika_spmb_json(['ok' => false, 'pesan' => $pesan], $kode); }
 
 /* baca & periksa berkas dari $_FILES['berkas'] (gagal -> kirim pesan galat); keluaran: daftar berkas valid */
 function kartika_spmb_ambil(array $sp): array {
@@ -88,9 +91,10 @@ function kartika_email($ke, string $judul, string $isi): bool {
 }
 
 function kartika_spmb_kirim() {
+    kartika_spmb_awal();
     $sp = kartika_sp();
     if (!$sp['buka']) kartika_spmb_gagal('Mohon maaf, pendaftaran sedang ditutup.');
-    if (!empty($_POST['situs'])) wp_send_json(['ok' => true, 'kode' => 'OK']);                       // jebakan bot: sengaja dibuat seolah berhasil
+    if (!empty($_POST['situs'])) kartika_spmb_json(['ok' => true, 'kode' => 'OK']);                       // jebakan bot: sengaja dibuat seolah berhasil
     $ip = md5($_SERVER['REMOTE_ADDR'] ?? ''); $kunci = 'kartika_spmb_rl_' . $ip; $n = (int)get_transient($kunci);
     if ($n >= 6) kartika_spmb_gagal('Pengiriman terlalu sering. Mohon coba lagi sekitar satu jam lagi, atau hubungi panitia lewat WhatsApp.', 429);
 
@@ -123,15 +127,16 @@ function kartika_spmb_kirim() {
 
     $wa = '';
     if ($sp['wa'] !== '') $wa = 'https://wa.me/' . $sp['wa'] . '?text=' . rawurlencode("Assalamu'alaikum, saya sudah mengirim berkas SPMB lewat website SMA Kartika IV-2 Jember.\nKode: $kode\nNama calon siswa: $nama");
-    wp_send_json(['ok' => true, 'kode' => $kode, 'wa' => $wa]);
+    kartika_spmb_json(['ok' => true, 'kode' => $kode, 'wa' => $wa]);
 }
 
 /* ---------- berkas susulan / perbaikan: pendaftar memasukkan kode + nomor WhatsApp ---------- */
 add_action('wp_ajax_nopriv_kartika_spmb_susulan', 'kartika_spmb_susulan');
 add_action('wp_ajax_kartika_spmb_susulan', 'kartika_spmb_susulan');
 function kartika_spmb_susulan() {
+    kartika_spmb_awal();
     $sp = kartika_sp();
-    if (!empty($_POST['situs'])) wp_send_json(['ok' => true]);
+    if (!empty($_POST['situs'])) kartika_spmb_json(['ok' => true]);
     $kunci = 'kartika_spmb_rs_' . md5($_SERVER['REMOTE_ADDR'] ?? ''); $n = (int)get_transient($kunci);
     if ($n >= 12) kartika_spmb_gagal('Terlalu banyak percobaan. Mohon coba lagi sekitar satu jam lagi, atau hubungi panitia lewat WhatsApp.', 429);
     set_transient($kunci, $n + 1, HOUR_IN_SECONDS);
@@ -157,7 +162,7 @@ function kartika_spmb_susulan() {
     $d['berkas'] = array_values($lama);
     update_post_meta($pid, 'k_data', $d); update_post_meta($pid, 'k_flag', $flag); update_post_meta($pid, 'k_status', 'periksa');
     kartika_email($sp['email'] ?: get_option('admin_email'), '[SPMB] Berkas susulan: ' . ($d['nama'] ?? '') . ' (' . $kode . ')', "Pendaftar mengirim berkas susulan/perbaikan.\n\nKode: $kode\nNama: " . ($d['nama'] ?? '') . "\nBerkas: " . implode(', ', $nama) . "\n\nLihat & unduh:\n" . admin_url('post.php?post=' . $pid . '&action=edit') . "\n");
-    wp_send_json(['ok' => true, 'berkas' => $nama, 'nama' => $d['nama'] ?? '']);
+    kartika_spmb_json(['ok' => true, 'berkas' => $nama, 'nama' => $d['nama'] ?? '']);
 }
 
 /* ---------- wp-admin ---------- */
