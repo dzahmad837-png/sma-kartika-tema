@@ -15,6 +15,7 @@ function kartika_ag_default(): array {
         'g2' => "Tunas Kartika | 90\nPramuka | 70\nOlahraga | 80\nSeni | 50\nLainnya | 40",
         'g3_judul' => 'Prestasi per tahun',
         'g3' => "2021 | 4\n2022 | 7\n2023 | 9\n2024 | 12\n2025 | 15",
+        'g3m' => '',   // angka prestasi yang diketik sendiri: menimpa hitungan otomatis per tahun
     ];
 }
 
@@ -65,7 +66,7 @@ function kartika_ag(): array {
 add_action('wp_enqueue_scripts', function () {
     if (!is_front_page()) return;
     $a = kartika_ag();
-    $a['g3'] = kartika_prestasi_grafik($a['g3']);   // dijumlahkan dari berita
+    $a['g3'] = kartika_prestasi_grafik($a['g3'], kartika_ag_baris(kartika_ag_teks()['g3m']));   // dari berita, kecuali tahun yang diisi manual
     $js = 'window.KONTEN.angka=' . wp_json_encode($a['ringkas']) . ';window.KONTEN.grafik={siswa:' . wp_json_encode($a['g1']) . ',ekskul:' . wp_json_encode($a['g2']) . ',prestasi:' . wp_json_encode($a['g3']) . '};';
     wp_add_inline_script('kartika-konten', $js, 'after');
 }, 20);
@@ -75,6 +76,7 @@ add_action('admin_menu', function () {
         $d = kartika_ag_default();
         if (isset($_POST['kartika_ag_n']) && wp_verify_nonce($_POST['kartika_ag_n'], 'kartika_ag')) {
             foreach ($d as $k => $_) {
+                if (!isset($_POST[$k])) continue;   // isian yang tidak ada di formulir dibiarkan
                 $v = sanitize_textarea_field(wp_unslash($_POST[$k] ?? ''));
                 update_option('kartika_ag_' . $k, $v, false);
             }
@@ -93,7 +95,11 @@ add_action('admin_menu', function () {
         echo '<h2>Angka ringkas (4 kotak)</h2><table class="form-table">' . $f('ringkas', 5, 'Label | Nilai | Akhiran') . '</table><p class="description">Akhiran boleh dikosongkan; contoh <code>Alumni | 2500 | +</code> menampilkan “2.500+”. Maksimal 4 baris.</p>';
         echo '<h2>Grafik batang (jumlah siswa per tahun)</h2><table class="form-table">' . $i('g1_judul', 'Judul') . $f('g1', 7, 'Data') . '</table>';
         echo '<h2>Peminat ekstrakurikuler</h2><p class="description">Isi dengan <strong>jumlah siswa peminat tiap ekskul</strong> (satu siswa boleh mengikuti lebih dari satu ekskul, jadi jumlahnya tidak harus sama dengan total siswa). Persentase dihitung dari <strong>jumlah siswa tahun terbaru</strong>, yaitu data paling bawah di grafik batang, dan tahunnya ikut tampil otomatis.</p><table class="form-table">' . $i('g2_judul', 'Judul') . $f('g2', 7, 'Data') . '</table>';
-        echo '<h2>Grafik garis</h2><p class="description">Angka prestasi dihitung otomatis dari kotak "Prestasi" di tiap berita, menurut tahun terbitnya. Isian "Data" di bawah hanya dipakai bila belum ada berita yang diisi jumlahnya.</p><table class="form-table">' . $i('g3_judul', 'Judul') . $f('g3', 7, 'Data') . '</table>';
+        $hitung = kartika_prestasi_per_tahun(); ksort($hitung);
+        $ringkas = $hitung ? implode(', ', array_map(fn($th, $n) => $th . ' = ' . $n, array_keys($hitung), $hitung)) : 'belum ada';
+        echo '<h2>Grafik garis (prestasi)</h2><p class="description">Angka dihitung otomatis dari kotak "Prestasi" di tiap berita, menurut tahun terbitnya.<br><strong>Hitungan otomatis saat ini:</strong> ' . esc_html($ringkas) . '.</p>';
+        echo '<table class="form-table">' . $i('g3_judul', 'Judul') . $f('g3m', 7, 'Angka manual (boleh kosong)') . '</table>';
+        echo '<p class="description">Format <code>Tahun | Angka</code>, contoh <code>2025 | 12</code>. Tahun yang ditulis di sini memakai angka Anda; tahun lain tetap otomatis. Hapus barisnya untuk kembali ke otomatis. Selama sebuah tahun diisi manual, berita baru tahun itu tidak menambah angkanya.</p>';
         submit_button('Simpan');
         echo '</form></div>';
     }, 'dashicons-chart-bar', 24);

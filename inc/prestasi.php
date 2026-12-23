@@ -149,9 +149,11 @@ function kartika_prestasi_per_tahun(): array {
     return $o;
 }
 
-/* grafik dihitung dari berita; angka manual hanya dipakai bila belum ada berita yang diisi jumlahnya */
-function kartika_prestasi_grafik(array $g): array {
+/* grafik dihitung dari berita; tahun yang diisi manual di "Angka Sekolah" memakai angka manual.
+   $g (data bawaan) hanya dipakai bila keduanya kosong. */
+function kartika_prestasi_grafik(array $g, array $manual = []): array {
     $data = kartika_prestasi_per_tahun();
+    foreach ($manual as $b) if (preg_match('/^(19|20)\d\d$/', $b['label'])) $data[(int) $b['label']] = $b['nilai'];
     if (!$data) return $g;
     $hasil = [];
     for ($th = min(array_keys($data)); $th <= max(array_keys($data)); $th++) $hasil[$th] = $data[$th] ?? 0;
