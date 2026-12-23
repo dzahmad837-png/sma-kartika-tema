@@ -257,3 +257,18 @@
     if (!document.hidden) requestAnimationFrame(tick); else setTimeout(tick, 400);
   })();
 })();
+
+/* Tautan langsung ke bagian beranda (mis. /#spmb dari microsite/barcode): foto dan isi di atasnya dimuat belakangan
+   sehingga posisi bergeser. Posisi dibetulkan sampai halaman tenang; berhenti begitu pengunjung menyentuh layar. */
+(function () {
+  if (location.hash.length < 2) return;
+  var el = document.getElementById(location.hash.slice(1));
+  if (!el) return;
+  var batal = false, n = 0;
+  ['wheel', 'touchstart', 'mousedown', 'keydown'].forEach(function (e) { addEventListener(e, function () { batal = true; }, { passive: true }); });
+  var t = setInterval(function () {
+    if (batal || ++n > 60) return clearInterval(t);
+    var geser = el.getBoundingClientRect().top - 64;   // 64 px: tinggi menu atas
+    if (Math.abs(geser) > 4) window.scrollTo({ top: scrollY + geser, behavior: 'instant' });
+  }, 200);
+})();
