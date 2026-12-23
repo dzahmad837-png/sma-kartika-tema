@@ -128,7 +128,7 @@
     el.innerHTML = '<h3>' + esc(d.judul) + '</h3><div class="donut"><svg viewBox="0 0 160 160">' + s + '<text class="val" x="80" y="78" text-anchor="middle" style="font-size:24px">' + tot + '</text><text x="80" y="96" text-anchor="middle">total</text></svg><ul class="leg">' + lg + '</ul></div>';
   }
   function lineChart(el, d) {
-    var W = 1000, H = 300, L = 40, B = 36, T = 24, n = d.nilai.length, mx = nice(Math.max.apply(null, d.nilai)), h = H - B - T, st = (W - L - 20) / Math.max(n - 1, 1), s = '';
+    var W = 1000, H = 300, L = 40, B = 36, T = 24, n = d.nilai.length, mx = nice(Math.max.apply(null, d.nilai)), h = H - B - T, R = 30, st = (W - L - 10 - R) / Math.max(n - 1, 1), s = '';   // R: ruang kanan agar tahun terakhir tidak terpotong
     var P = d.nilai.map(function (v, i) { return [L + 10 + i * st, T + h - h * v / mx]; });
     for (var g = 0; g <= 4; g++) { var y = T + h - h * g / 4; s += '<line x1="' + L + '" x2="' + W + '" y1="' + y + '" y2="' + y + '" stroke="rgba(120,170,255,.14)"/><text x="' + (L - 8) + '" y="' + (y + 4) + '" text-anchor="end">' + Math.round(mx * g / 4) + '</text>'; }
     var path = P.map(function (p, i) { if (!i) return 'M' + p[0] + ' ' + p[1]; var q = P[i - 1], cx = (q[0] + p[0]) / 2; return 'C' + cx + ' ' + q[1] + ' ' + cx + ' ' + p[1] + ' ' + p[0] + ' ' + p[1]; }).join(' ');
