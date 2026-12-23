@@ -258,3 +258,9 @@ html.lite{scroll-behavior:auto}
 .post .body .gallery-icon img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;margin:0}
 .post .body .gallery-columns-1 .gallery-icon img{aspect-ratio:auto}
 @media(max-width:640px){.post .body .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.post .body .gallery-columns-1{grid-template-columns:1fr}}
+
+/* ===== berita baru yang disusun dengan Elementor: warna teks mengikuti tema gelap ===== */
+.post .body.el-susunan .elementor-heading-title,.post .body.el-susunan .elementor-widget-text-editor,.post .body.el-susunan .elementor-widget-text-editor *,
+.post .body.el-susunan .elementor-image-box-title,.post .body.el-susunan .elementor-image-box-description,.post .body.el-susunan .elementor-icon-list-text,
+.post .body.el-susunan .widget-image-caption{color:inherit!important}
+.post .body.el-susunan .elementor-heading-title{color:#fff!important}
