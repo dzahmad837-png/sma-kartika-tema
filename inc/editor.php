@@ -40,16 +40,3 @@ function kartika_peran_jurnalis() {
 }
 add_action('after_switch_theme', 'kartika_peran_jurnalis');
 add_action('init', 'kartika_peran_jurnalis');
-
-/* ===== Video/posting Instagram: cukup tempel tautannya di satu baris sendiri =====
-   Memakai bingkai sematan resmi Instagram (/embed/), tanpa token dan tanpa skrip tambahan.
-   Hanya untuk posting dari akun publik. */
-add_action('init', function () {
-    wp_embed_register_handler('kartika_instagram', '#^https?://(?:www\.)?instagram\.com/(?:[\w.]+/)?(p|reel|reels|tv)/([\w-]+)[^\s"<]*$#i', 'kartika_embed_instagram');
-});
-function kartika_embed_instagram($m): string {
-    $jenis = strtolower($m[1]) === 'reels' ? 'reel' : strtolower($m[1]);
-    $alamat = 'https://www.instagram.com/' . $jenis . '/' . $m[2] . '/';
-    return '<div class="ig-embed"><iframe src="' . esc_url($alamat . 'embed/') . '" title="Video Instagram" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'
-        . '<a href="' . esc_url($alamat) . '" target="_blank" rel="noopener">Buka di Instagram ↗</a></div>';
-}
