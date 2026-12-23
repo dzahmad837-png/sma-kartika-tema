@@ -2,7 +2,9 @@
 get_header();
 while (have_posts()) : the_post();
   [$cn, $cu] = kartika_cat();
-  [$body, $imgs] = kartika_split(apply_filters('the_content', get_the_content(null, false)));
+  $lama = kartika_berita_lama();                                   // berita buatan Elementor: foto dipindah ke galeri di bawah
+  $isi = apply_filters('the_content', get_the_content(null, false));
+  if ($lama) { [$body, $imgs] = kartika_split($isi); } else { $body = $isi; $imgs = []; }   // berita baru: foto tetap di tempat yang diatur penulis
   $hero = has_post_thumbnail() ? wp_get_attachment_image_src(get_post_thumbnail_id(), 'large') : null;
   $heroSrc = $hero ? $hero[0] : ($imgs[0]['file'] ?? '');
   $seen = [kartika_key($heroSrc) => 1]; $gal = [];

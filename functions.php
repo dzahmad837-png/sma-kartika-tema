@@ -1,7 +1,7 @@
 <?php
 /* Tema SMA Kartika IV-2 Jember */
 if (!defined('ABSPATH')) exit;
-define('KARTIKA_VER', '1.10.3');
+define('KARTIKA_VER', '1.11.0');
 
 require __DIR__ . '/inc/helpers.php';
 require __DIR__ . '/inc/guru.php';
@@ -14,6 +14,7 @@ require __DIR__ . '/inc/tunas.php';
 require __DIR__ . '/inc/spmb.php';
 require __DIR__ . '/inc/spmb-kirim.php';
 require __DIR__ . '/inc/pindah.php';
+require __DIR__ . '/inc/editor.php';
 require __DIR__ . '/inc/menu.php';
 require __DIR__ . '/inc/routes.php';
 

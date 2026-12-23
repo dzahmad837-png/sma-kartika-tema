@@ -1,0 +1,8 @@
+/* tampilan di dalam editor berita (terang agar nyaman ditulis); hasil akhir di situs memakai tema gelap */
+body{font-family:Inter,Arial,sans-serif;font-size:17px;line-height:1.75;color:#111;padding:12px}
+img{max-width:100%;height:auto}
+.aligncenter{display:block;margin:14px auto}
+.alignleft{float:left;margin:4px 20px 12px 0;max-width:50%}
+.alignright{float:right;margin:4px 0 12px 20px;max-width:50%}
+.wp-caption{max-width:100%}.wp-caption-text{font-size:.85em;color:#555;text-align:center}
+blockquote{border-left:3px solid #c9a24a;margin:1.2em 0;padding:4px 18px;color:#333}
