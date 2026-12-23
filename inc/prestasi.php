@@ -30,14 +30,40 @@ add_action('admin_init', function () {
     update_option('kartika_prestasi_awal', 1, false);
 });
 
+/* ambil judul, teks, dan foto dari data Elementor, sesuai urutan tampil */
+function kartika_elementor_html(int $id): string {
+    $data = json_decode((string) get_post_meta($id, '_elementor_data', true), true);
+    if (!is_array($data)) return '';
+    $h = '';
+    $jalan = function (array $els) use (&$jalan, &$h) {
+        foreach ($els as $el) {
+            $w = $el['widgetType'] ?? ''; $set = $el['settings'] ?? [];
+            if ($w === 'heading' && !empty($set['title'])) $h .= '<h2>' . $set['title'] . "</h2>\n";
+            elseif ($w === 'text-editor' && !empty($set['editor'])) $h .= wpautop($set['editor']) . "\n";
+            elseif ($w === 'image' && !empty($set['image']['url'])) {
+                $aid = (int) ($set['image']['id'] ?? 0);
+                $src = $aid ? wp_get_attachment_image_url($aid, 'large') : '';
+                $h .= '<p><img class="aligncenter size-large' . ($aid ? ' wp-image-' . $aid : '') . '" src="' . esc_url($src ?: $set['image']['url']) . '" alt=""></p>' . "\n";
+            }
+            if (!empty($el['elements'])) $jalan($el['elements']);
+        }
+    };
+    $jalan($data);
+    return $h;
+}
+
 /* Artikel lama yang menumpang di halaman Prestasi dipindah menjadi berita (sekali saja).
    Isi halaman dicadangkan di meta "_kartika_cadangan" dan di riwayat revisi. */
 add_action('admin_init', function () {
     if (wp_doing_ajax() || !current_user_can('manage_options') || get_option('kartika_babinsa_pindah')) return;
     $hal = get_page_by_path('prestasi');
-    if (!$hal || mb_stripos($hal->post_content, 'Babinsa') === false) return;
+    if (!$hal) return;
+    /* isi halaman Elementor tersimpan di _elementor_data; isi biasa hanya cadangan */
+    $sumber = kartika_elementor_html($hal->ID);
+    if (mb_stripos($sumber, 'Babinsa') === false) $sumber = $hal->post_content;
+    if (mb_stripos($sumber, 'Babinsa') === false) return;
 
-    $isi = preg_replace('#<(style|script)\b[^>]*>.*?</\1>#is', '', $hal->post_content);
+    $isi = preg_replace('#<(style|script)\b[^>]*>.*?</\1>#is', '', $sumber);
     $isi = wp_kses($isi, ['p' => [], 'br' => [], 'h2' => [], 'h3' => [], 'strong' => [], 'b' => [], 'em' => [], 'i' => [], 'ul' => [], 'ol' => [], 'li' => [],
         'a' => ['href' => []], 'img' => ['src' => [], 'alt' => [], 'width' => [], 'height' => [], 'class' => []]]);
     $isi = trim(preg_replace("/[ \t]*\n\s*/", "\n\n", $isi));
@@ -50,8 +76,7 @@ add_action('admin_init', function () {
     $baru = wp_insert_post(wp_slash(['post_type' => 'post', 'post_status' => 'publish', 'post_title' => $judul, 'post_content' => $isi,
         'post_date' => $hal->post_date, 'post_author' => $hal->post_author]), true);
     if (is_wp_error($baru)) return;
-    if (preg_match('#<img[^>]+src="([^"]+)"#i', $isi, $g) && ($foto = attachment_url_to_postid(preg_replace('/-\d+x\d+(?=\.\w+$)/', '', $g[1]))))
-        set_post_thumbnail($baru, $foto);
+    if (preg_match('/wp-image-(\d+)/', $isi, $g) && wp_attachment_is_image((int) $g[1])) set_post_thumbnail($baru, (int) $g[1]);
 
     update_post_meta($hal->ID, '_kartika_cadangan', wp_slash($hal->post_content));
     delete_post_meta($hal->ID, '_elementor_edit_mode');   // agar Elementor tidak menampilkan lagi isi lamanya
