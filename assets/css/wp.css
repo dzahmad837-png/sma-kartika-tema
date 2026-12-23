@@ -234,3 +234,8 @@ html.lite{scroll-behavior:auto}
 .post .body p[style*="text-align: right"]{text-align:right!important}.post .body p[style*="text-align:right"]{text-align:right!important}
 .post .body p[style*="text-align: justify"]{text-align:justify!important}.post .body p[style*="text-align:justify"]{text-align:justify!important}
 @media(max-width:640px){.post .body img.alignleft,.post .body img.alignright,.post .body .alignleft,.post .body .alignright{float:none;display:block;margin:18px auto;max-width:100%}}
+
+/* sematan Instagram: bentuk tegak */
+.post .body .ig-embed{clear:both;max-width:420px;margin:24px auto;text-align:center}
+.post .body .ig-embed iframe{width:100%;height:640px;aspect-ratio:auto;border:0;border-radius:16px;background:#fff}
+.post .body .ig-embed a{display:inline-block;margin-top:8px;font-size:.95rem}
