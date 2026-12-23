@@ -234,3 +234,16 @@ html.lite{scroll-behavior:auto}
 .post .body p[style*="text-align: right"]{text-align:right!important}.post .body p[style*="text-align:right"]{text-align:right!important}
 .post .body p[style*="text-align: justify"]{text-align:justify!important}.post .body p[style*="text-align:justify"]{text-align:justify!important}
 @media(max-width:640px){.post .body img.alignleft,.post .body img.alignright,.post .body .alignleft,.post .body .alignright{float:none;display:block;margin:18px auto;max-width:100%}}
+
+/* ===== halaman Prestasi: satu sorotan + daftar per tahun ===== */
+.pr-utama{display:grid;grid-template-columns:1.2fr 1fr;border-radius:24px;overflow:hidden;background:rgba(7,20,51,.82);border:1px solid rgba(230,200,135,.45);text-decoration:none;color:inherit;box-shadow:0 30px 70px -40px rgba(230,200,135,.55)}
+.pr-foto{aspect-ratio:16/11;overflow:hidden;display:grid;place-items:center;background:rgba(12,84,240,.2)}
+.pr-foto img{width:100%;height:100%;object-fit:cover}.pr-foto img.ph-logo{width:30%;height:auto;opacity:.5}
+.pr-teks{padding:clamp(20px,3vw,38px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px}
+.pr-teks time{color:var(--cyan);font-size:.85rem;font-weight:600}
+.pr-teks h2{margin:0;font:400 clamp(1.4rem,2.6vw,2.1rem)/1.25 "Gloock",Georgia,serif}
+.pr-teks p{margin:0;color:var(--mut)}.pr-teks .go{color:var(--cyan);font-weight:700}
+.pr-teks .nc-cat.static{position:static}
+.pr-tahun{display:flex;align-items:center;gap:16px;margin:46px 0 20px;font:400 1.7rem "Gloock",Georgia,serif;color:#e6c887}
+.pr-tahun::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(230,200,135,.5),transparent)}
+@media(max-width:800px){.pr-utama{grid-template-columns:1fr}}
