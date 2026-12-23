@@ -247,3 +247,14 @@ html.lite{scroll-behavior:auto}
 .pr-tahun{display:flex;align-items:center;gap:16px;margin:46px 0 20px;font:400 1.7rem "Gloock",Georgia,serif;color:#e6c887}
 .pr-tahun::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(230,200,135,.5),transparent)}
 @media(max-width:800px){.pr-utama{grid-template-columns:1fr}}
+
+/* ===== galeri di dalam berita: kisi rapi, foto seukuran ===== */
+.post .body .gallery{clear:both;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0}
+.post .body .gallery br{display:none}
+.post .body .gallery-columns-1{grid-template-columns:1fr}
+.post .body .gallery-columns-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.post .body .gallery-columns-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.post .body .gallery-item{margin:0}.post .body .gallery-icon{margin:0}.post .body .gallery-icon a{display:block}
+.post .body .gallery-icon img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;margin:0}
+.post .body .gallery-columns-1 .gallery-icon img{aspect-ratio:auto}
+@media(max-width:640px){.post .body .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.post .body .gallery-columns-1{grid-template-columns:1fr}}

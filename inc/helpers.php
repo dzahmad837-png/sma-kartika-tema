@@ -39,6 +39,12 @@ function kartika_key(string $u): string {
 /* semua gambar di HTML -> [['file','th','alt','key'], ...] */
 function kartika_images(string $html): array {
     $out = [];
+    /* foto di dalam galeri ([gallery ids="..."]) ikut terbaca untuk kartu berita dan halaman Galeri */
+    if (preg_match_all('/\[gallery\b[^\]]*\bids=["\']?([\d,\s]+)/i', $html, $g))
+        foreach (explode(',', implode(',', $g[1])) as $aid)
+            if (($aid = (int) $aid) && ($l = wp_get_attachment_image_src($aid, 'large'))) {
+                $html .= '<img class="wp-image-' . $aid . '" src="' . esc_url($l[0]) . '" alt="">';
+            }
     if (!preg_match_all('/<img\b[^>]*>/i', $html, $m)) return $out;
     foreach ($m[0] as $tag) {
         $src = kartika_attr($tag, 'src') ?: kartika_attr($tag, 'data-src');

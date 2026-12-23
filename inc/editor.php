@@ -40,3 +40,12 @@ function kartika_peran_jurnalis() {
 }
 add_action('after_switch_theme', 'kartika_peran_jurnalis');
 add_action('init', 'kartika_peran_jurnalis');
+
+/* ===== Galeri foto rapi di dalam berita ("Tambah Media" > "Buat galeri") =====
+   Foto dibuat seukuran dan sejajar; bila ukuran tidak dipilih, dipakai ukuran besar agar tidak buram. */
+add_filter('use_default_gallery_style', '__return_false');
+add_filter('shortcode_atts_gallery', function ($out, $pairs, $atts) {
+    if (empty($atts['size'])) $out['size'] = 'large';
+    if (empty($atts['link'])) $out['link'] = 'file';
+    return $out;
+}, 10, 3);
