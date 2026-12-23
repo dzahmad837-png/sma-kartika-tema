@@ -104,9 +104,7 @@ add_action('admin_init', function () {
 
 /* ===== Jumlah penghargaan per berita =====
    Diisi di kotak "Prestasi" pada editor. Diisi 1 atau lebih: berita otomatis masuk kategori Prestasi
-   dan angkanya dijumlahkan ke grafik "Prestasi per tahun" (mulai KARTIKA_PRESTASI_OTOMATIS). */
-const KARTIKA_PRESTASI_OTOMATIS = 2026;
-
+   dan angkanya dijumlahkan ke grafik "Prestasi per tahun" menurut tahun terbit. */
 add_action('admin_init', function () {
     if (wp_doing_ajax() || !current_user_can('manage_categories') || get_option('kartika_penghargaan_awal')) return;
     foreach (kartika_prestasi_berita_lama() as $id => [$kata, $jumlah]) {
@@ -144,21 +142,20 @@ add_action('save_post_post', function ($id) {
 /* jumlah penghargaan berita terbit, per tahun terbit */
 function kartika_prestasi_per_tahun(): array {
     $o = [];
-    $q = get_posts(['post_type' => 'post', 'post_status' => 'publish', 'numberposts' => -1, 'meta_key' => '_kartika_penghargaan',
-        'date_query' => [['after' => (KARTIKA_PRESTASI_OTOMATIS - 1) . '-12-31 23:59:59']]]);
-    foreach ($q as $p) { $th = get_the_date('Y', $p); $o[$th] = ($o[$th] ?? 0) + (int) get_post_meta($p->ID, '_kartika_penghargaan', true); }
+    foreach (get_posts(['post_type' => 'post', 'post_status' => 'publish', 'numberposts' => -1, 'meta_key' => '_kartika_penghargaan']) as $p) {
+        $th = (int) get_the_date('Y', $p);
+        $o[$th] = ($o[$th] ?? 0) + (int) get_post_meta($p->ID, '_kartika_penghargaan', true);
+    }
     return $o;
 }
 
-/* gabungkan ke grafik: tahun lama tetap angka manual, tahun otomatis memakai jumlah dari berita */
+/* grafik dihitung dari berita; angka manual hanya dipakai bila belum ada berita yang diisi jumlahnya */
 function kartika_prestasi_grafik(array $g): array {
-    $data = [];
-    foreach ($g['label'] as $i => $label) $data[(string) $label] = $g['nilai'][$i];
-    $auto = kartika_prestasi_per_tahun();
-    if (!$auto) return $g;
-    foreach ($auto as $th => $n) $data[(string) $th] = $n;
-    ksort($data, SORT_NATURAL);
-    $data = array_slice($data, -12, null, true);
-    $g['label'] = array_map('strval', array_keys($data)); $g['nilai'] = array_values($data);
+    $data = kartika_prestasi_per_tahun();
+    if (!$data) return $g;
+    $hasil = [];
+    for ($th = min(array_keys($data)); $th <= max(array_keys($data)); $th++) $hasil[$th] = $data[$th] ?? 0;
+    $hasil = array_slice($hasil, -12, null, true);
+    $g['label'] = array_map('strval', array_keys($hasil)); $g['nilai'] = array_values($hasil);
     return $g;
 }
