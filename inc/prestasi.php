@@ -1,6 +1,17 @@
 <?php
 if (!defined('ABSPATH')) exit;
 
+/* berita capaian yang sudah ada: ID => [kata yang harus ada di judul (pengaman), jumlah penghargaan awal].
+   6364: 3, karena M. Rendy Hasan sudah dihitung di berita 6386. 6398 (sabuk hitam): tampil, tidak dihitung. */
+function kartika_prestasi_berita_lama(): array {
+    return [6432 => ['Medali', 6], 6404 => ['Juara', 3], 6398 => ['sabuk hitam', 0], 6389 => ['penghargaan', 4], 6386 => ['Prajurit', 1],
+            6364 => ['PRESTASI', 3], 2948 => ['Juara', 1], 2923 => ['Juara', 2], 2871 => ['Juara', 1]];
+}
+function kartika_prestasi_cocok(int $id, string $kata): bool {
+    $p = get_post($id);
+    return $p && $p->post_type === 'post' && mb_stripos($p->post_title, $kata) !== false;
+}
+
 /* ===== Berita Prestasi =====
    Berita berkategori "Prestasi" tampil di halaman /prestasi/. Saat pertama kali admin membuka wp-admin,
    kategori dibuat dan berita capaian yang sudah ada dimasukkan (sekali saja; kategori lama tidak dilepas). */
@@ -13,13 +24,8 @@ add_action('admin_init', function () {
         $id_kategori = (int) $baru['term_id'];
     } else $id_kategori = (int) $term->term_id;
 
-    /* ID berita => kata yang harus ada di judul (pengaman: ID yang sama di situs lain tidak ikut terpilih) */
-    $daftar = [6432 => 'Medali', 6404 => 'Juara', 6398 => 'sabuk hitam', 6389 => 'penghargaan', 6386 => 'Prajurit',
-               6364 => 'PRESTASI', 2948 => 'Juara', 2923 => 'Juara', 2871 => 'Juara'];
-    foreach ($daftar as $id => $kata) {
-        $p = get_post($id);
-        if ($p && $p->post_type === 'post' && mb_stripos($p->post_title, $kata) !== false)
-            wp_set_post_categories($id, [$id_kategori], true);
+    foreach (kartika_prestasi_berita_lama() as $id => [$kata]) {
+        if (kartika_prestasi_cocok($id, $kata)) wp_set_post_categories($id, [$id_kategori], true);
     }
     update_option('kartika_prestasi_awal', 1, false);
 });
@@ -52,3 +58,64 @@ add_action('admin_init', function () {
     wp_update_post(['ID' => $hal->ID, 'post_content' => '']);
     update_option('kartika_babinsa_pindah', 1, false);
 });
+
+/* ===== Jumlah penghargaan per berita =====
+   Diisi di kotak "Prestasi" pada editor. Diisi 1 atau lebih: berita otomatis masuk kategori Prestasi
+   dan angkanya dijumlahkan ke grafik "Prestasi per tahun" (mulai KARTIKA_PRESTASI_OTOMATIS). */
+const KARTIKA_PRESTASI_OTOMATIS = 2026;
+
+add_action('admin_init', function () {
+    if (wp_doing_ajax() || !current_user_can('manage_categories') || get_option('kartika_penghargaan_awal')) return;
+    foreach (kartika_prestasi_berita_lama() as $id => [$kata, $jumlah]) {
+        if ($jumlah > 0 && kartika_prestasi_cocok($id, $kata) && !metadata_exists('post', $id, '_kartika_penghargaan'))
+            add_post_meta($id, '_kartika_penghargaan', $jumlah, true);
+    }
+    update_option('kartika_penghargaan_awal', 1, false);
+}, 20);
+
+add_action('add_meta_boxes_post', function () {
+    add_meta_box('kartika_prestasi', 'Prestasi', function ($post) {
+        $n = (int) get_post_meta($post->ID, '_kartika_penghargaan', true);
+        wp_nonce_field('kartika_penghargaan', 'kartika_penghargaan_n');
+        echo '<p><label for="kartika_penghargaan"><strong>Jumlah penghargaan di berita ini</strong></label></p>'
+           . '<input type="number" min="0" max="500" step="1" id="kartika_penghargaan" name="kartika_penghargaan" value="' . ($n ?: '') . '" style="width:100%">'
+           . '<p class="description">Kosongkan bila bukan berita prestasi. Jika diisi, berita otomatis masuk menu Prestasi. Capaian yang sudah dihitung di berita lain jangan diisi lagi.</p>'
+           . '<p id="kartika_pengingat" style="display:none;color:#9a6700;font-weight:600">Judulnya menyebut juara/medali. Sudah diisi jumlahnya?</p>'
+           . "<script>(function(){var j=document.getElementById('title'),n=document.getElementById('kartika_penghargaan'),h=document.getElementById('kartika_pengingat');"
+           . "function c(){if(j)h.style.display=(/juara|medali/i.test(j.value)&&!n.value)?'block':'none'}if(j)j.addEventListener('input',c);n.addEventListener('input',c);setTimeout(c,500)})();</script>";
+    }, 'post', 'side', 'high');
+});
+
+add_action('save_post_post', function ($id) {
+    if (!isset($_POST['kartika_penghargaan_n']) || !wp_verify_nonce($_POST['kartika_penghargaan_n'], 'kartika_penghargaan')) return;
+    if ((defined('DOING_AUTOSAVE') && DOING_AUTOSAVE) || !current_user_can('edit_post', $id)) return;
+    $n = min(500, max(0, (int) ($_POST['kartika_penghargaan'] ?? 0)));
+    if (!$n) { delete_post_meta($id, '_kartika_penghargaan'); return; }
+    update_post_meta($id, '_kartika_penghargaan', $n);
+    $term = get_term_by('slug', 'prestasi', 'category');
+    if (!$term) { $baru = wp_insert_term('Prestasi', 'category', ['slug' => 'prestasi']); if (is_wp_error($baru)) return; $tid = (int) $baru['term_id']; }
+    else $tid = (int) $term->term_id;
+    wp_set_post_categories($id, [$tid], true);
+});
+
+/* jumlah penghargaan berita terbit, per tahun terbit */
+function kartika_prestasi_per_tahun(): array {
+    $o = [];
+    $q = get_posts(['post_type' => 'post', 'post_status' => 'publish', 'numberposts' => -1, 'meta_key' => '_kartika_penghargaan',
+        'date_query' => [['after' => (KARTIKA_PRESTASI_OTOMATIS - 1) . '-12-31 23:59:59']]]);
+    foreach ($q as $p) { $th = get_the_date('Y', $p); $o[$th] = ($o[$th] ?? 0) + (int) get_post_meta($p->ID, '_kartika_penghargaan', true); }
+    return $o;
+}
+
+/* gabungkan ke grafik: tahun lama tetap angka manual, tahun otomatis memakai jumlah dari berita */
+function kartika_prestasi_grafik(array $g): array {
+    $data = [];
+    foreach ($g['label'] as $i => $label) $data[(string) $label] = $g['nilai'][$i];
+    $auto = kartika_prestasi_per_tahun();
+    if (!$auto) return $g;
+    foreach ($auto as $th => $n) $data[(string) $th] = $n;
+    ksort($data, SORT_NATURAL);
+    $data = array_slice($data, -12, null, true);
+    $g['label'] = array_map('strval', array_keys($data)); $g['nilai'] = array_values($data);
+    return $g;
+}
