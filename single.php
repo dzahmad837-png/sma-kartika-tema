@@ -17,7 +17,7 @@ while (have_posts()) : the_post();
   <div class="meta"><a class="nc-cat static" href="<?php echo esc_url($cu); ?>"><?php echo esc_html($cn); ?></a> <time><?php echo kartika_tgl(); ?></time></div>
   <h1><?php the_title(); ?></h1>
   <?php if ($heroSrc) : ?><figure class="hero-img" data-src="<?php echo esc_url($heroSrc); ?>" data-cap="<?php echo esc_attr(get_the_title()); ?>"><img src="<?php echo esc_url($heroSrc); ?>" alt="<?php echo esc_attr(get_the_title()); ?>"></figure><?php endif; ?>
-  <div class="body<?php echo !$lama && kartika_berita_elementor() ? ' el-susunan' : ''; ?>"><?php echo $body; // phpcs:ignore ?></div>
+  <div class="body"><?php echo $body; // phpcs:ignore ?></div>
   <?php if ($gal) : ?><h2 class="h3">Dokumentasi Foto</h2><div class="masonry"><?php foreach ($gal as $im) { ?>
     <figure class="rv" data-src="<?php echo esc_url($im['file']); ?>" data-cap="<?php echo esc_attr($im['alt']); ?>"><img loading="lazy" src="<?php echo esc_url($im['th']); ?>" alt="<?php echo esc_attr($im['alt'] ?: 'Foto kegiatan'); ?>"></figure>
   <?php } ?></div><?php endif; ?>

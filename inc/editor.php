@@ -28,15 +28,9 @@ add_filter('pre_option_image_default_align', fn() => 'center');
 add_filter('pre_option_image_default_size', fn() => 'large');
 add_filter('pre_option_image_default_link_type', fn() => 'none');
 
-/* Berita Elementor LAMA (nomor sampai 6520) tetap tampil seperti dulu: foto dikumpulkan di galeri bawah.
-   Berita yang lebih baru mengikuti susunan yang diatur di Elementor. */
-const KARTIKA_BERITA_LAMA_SAMPAI = 6520;
-function kartika_berita_elementor($id = null): bool {
-    return get_post_meta($id ?: get_the_ID(), '_elementor_edit_mode', true) === 'builder';
-}
+/* berita buatan Elementor: tampilan lama dipertahankan */
 function kartika_berita_lama($id = null): bool {
-    $id = $id ?: get_the_ID();
-    return $id <= KARTIKA_BERITA_LAMA_SAMPAI && kartika_berita_elementor($id);
+    return get_post_meta($id ?: get_the_ID(), '_elementor_edit_mode', true) === 'builder';
 }
 
 /* ===== Peran "Jurnalis Siswa": boleh menulis & mengunggah foto, tetapi terbit menunggu persetujuan guru ===== */
