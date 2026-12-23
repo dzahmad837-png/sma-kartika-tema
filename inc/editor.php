@@ -32,3 +32,11 @@ add_filter('pre_option_image_default_link_type', fn() => 'none');
 function kartika_berita_lama($id = null): bool {
     return get_post_meta($id ?: get_the_ID(), '_elementor_edit_mode', true) === 'builder';
 }
+
+/* ===== Peran "Jurnalis Siswa": boleh menulis & mengunggah foto, tetapi terbit menunggu persetujuan guru ===== */
+function kartika_peran_jurnalis() {
+    if (get_role('jurnalis_siswa')) return;
+    add_role('jurnalis_siswa', 'Jurnalis Siswa', ['read' => true, 'edit_posts' => true, 'delete_posts' => true, 'upload_files' => true]);
+}
+add_action('after_switch_theme', 'kartika_peran_jurnalis');
+add_action('init', 'kartika_peran_jurnalis');
