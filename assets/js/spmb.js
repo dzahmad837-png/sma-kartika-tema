@@ -150,7 +150,7 @@
         if (!j.ok) { err.textContent = j.pesan || 'Maaf, terjadi kendala. Mohon coba lagi.'; return; }
         done.innerHTML = susul
           ? '<h4>Terima kasih, berkas sudah kami terima</h4><p>Berkas berikut sudah tersimpan: <b>' + esc((j.berkas || []).join(', ')) + '</b>. Panitia akan memeriksanya kembali dan menghubungi lewat WhatsApp bila masih ada yang perlu dilengkapi.</p>'
-          : '<h4>Terima kasih, pendaftaran Ananda sudah kami terima</h4><p>Data dan berkas sudah tersimpan di panitia. Simpan kode pendaftaran ini:</p><p class="sp-kode">' + esc(j.kode) + '</p><p>Kode ini dipakai bila nanti ada berkas yang perlu dilengkapi atau diperbaiki. Saat daftar ulang di sekolah, mohon tetap membawa berkas asli. Kami akan menghubungi lewat WhatsApp bila ada yang perlu dilengkapi.</p>' + (j.wa ? '<a class="btn" target="_blank" rel="noopener" href="' + esc(j.wa) + '">Konfirmasi lewat WhatsApp</a>' : '');
+          : '<h4>Terima kasih, pendaftaran Ananda sudah kami terima</h4><p>Data dan berkas sudah tersimpan di panitia. Simpan kode pendaftaran ini:</p><p class="sp-kode">' + esc(j.kode) + '</p><p>Kode ini dipakai bila nanti ada berkas yang perlu dilengkapi atau diperbaiki. Saat datang ke sekolah, mohon tetap membawa berkas asli. Kami akan menghubungi lewat WhatsApp bila ada yang perlu dilengkapi.</p>' + (j.wa ? '<a class="btn" target="_blank" rel="noopener" href="' + esc(j.wa) + '">Konfirmasi lewat WhatsApp</a>' : '');
         done.hidden = false;
         f.querySelectorAll('.sp-fh,.sp-susul,.sp-data,.sp-up,.sp-hint,.sp-files,.sp-ok,#spKirim,.sp-toggle-w').forEach(function (x) { x.hidden = true; });
         done.scrollIntoView({ behavior: 'smooth', block: 'center' });

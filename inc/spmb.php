@@ -15,7 +15,7 @@ function kartika_sp_default(): array {
         'wa'     => '',
         'email'  => '',
         'cek'    => 'peringatan',
-        'catatan' => 'Calon siswa dari luar kota dapat mengirim berkas lebih dulu dari rumah, sehingga saat daftar ulang di sekolah berkas sudah kami siapkan. Berkas asli tetap mohon dibawa saat daftar ulang.',
+        'catatan' => 'Calon siswa dari luar kota dapat mengirim berkas lebih dulu dari rumah, sehingga saat datang ke sekolah berkas sudah kami siapkan. Berkas asli tetap mohon dibawa.',
         'bantuan_judul' => 'Masih bingung atau ada kendala?',
         'bantuan_teks'  => 'Jangan sungkan bertanya, ya. Panitia SPMB kami dengan senang hati membantu Bapak/Ibu dan Ananda melalui WhatsApp.',
     ];
